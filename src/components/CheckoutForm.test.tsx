@@ -113,6 +113,9 @@ describe('CheckoutForm', () => {
           )
         )
         const user = userEvent.setup();
+        render(
+          <CheckoutForm total={PRICE} />
+        )
         await userEnterFormRight(user);
         expect(
           await screen.findByText('Placing Order...')
