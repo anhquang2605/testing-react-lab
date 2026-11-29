@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import userEvent, { UserEvent } from '@testing-library/user-event';
 import CheckoutForm from './CheckoutForm';
 import { server } from '../test/server';
 import {http, HttpResponse} from 'msw';
@@ -93,17 +93,43 @@ describe('CheckoutForm', () => {
         );
         const user = userEvent.setup();
         render(<CheckoutForm total={PRICE} />);
-        const emailInput = screen.getByLabelText('Email');
-        const nameInput = screen.getByLabelText('Customer name');
-        const addressInput = screen.getByLabelText('Shipping address');
-        const submitButton = screen.getByRole('button', { name: /place order/i });
-        await user.type(emailInput, 'john.doe@example.com');
-        await user.type(nameInput, 'John Doe');
-        await user.type(addressInput, '123 Main St');
-        await user.click(submitButton);
+        await userEnterFormRight(user);
         expect(await screen.findByText('Unable to place your order. Please try again.')).toBeInTheDocument();
       })
     })
-
+    describe('Loading state', () => {
+      it('should display loading state briefly', async () => {
+        server.use(
+          http.post(
+            '/api/checkout',
+            (req) => {
+              return HttpResponse.json(
+                {
+                  success: true,
+                  message: "order placed"
+                }
+              )
+            }        
+          )
+        )
+        const user = userEvent.setup();
+        await userEnterFormRight(user);
+        expect(
+          await screen.findByText('Placing Order...')
+        ).toBeInTheDocument()
+        
+      })
+    })
   })
 });
+
+const userEnterFormRight = async (user: UserEvent, ) => {
+  const emailInput = screen.getByLabelText('Email');
+  const nameInput = screen.getByLabelText('Customer name');
+  const addressInput = screen.getByLabelText('Shipping address');
+  const submitButton = screen.getByRole('button', { name: /place order/i });
+  await user.type(emailInput, 'john.doe@example.com');
+  await user.type(nameInput, 'John Doe');
+  await user.type(addressInput, '123 Main St');
+  await user.click(submitButton);
+}
