@@ -83,7 +83,25 @@ describe('CheckoutForm', () => {
   
     describe('Failed API call', () => {
       it('should display error message when API call fails', async () => {
-        server.use()
+        server.use(
+          http.post('/api/checkout', (req) => {
+            return HttpResponse.json({
+              success: false,
+              message: 'Checkout failed',
+            }, { status: 500 });
+          })
+        );
+        const user = userEvent.setup();
+        render(<CheckoutForm total={PRICE} />);
+        const emailInput = screen.getByLabelText('Email');
+        const nameInput = screen.getByLabelText('Customer name');
+        const addressInput = screen.getByLabelText('Shipping address');
+        const submitButton = screen.getByRole('button', { name: /place order/i });
+        await user.type(emailInput, 'john.doe@example.com');
+        await user.type(nameInput, 'John Doe');
+        await user.type(addressInput, '123 Main St');
+        await user.click(submitButton);
+        expect(await screen.findByText('Unable to place your order. Please try again.')).toBeInTheDocument();
       })
     })
 
