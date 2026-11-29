@@ -2,6 +2,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import CheckoutForm from './CheckoutForm';
+import { server } from '../test/server';
+import {http, HttpResponse} from 'msw';
 
 const PRICE = 129.99;
 describe('CheckoutForm', () => {
@@ -78,7 +80,12 @@ describe('CheckoutForm', () => {
       await user.click(submitButton);
       expect(await screen.findByText('Order placed successfully!')).toBeInTheDocument();
     })
-    
+  
+    describe('Failed API call', () => {
+      it('should display error message when API call fails', async () => {
+        server.use()
+      })
+    })
 
   })
 });
