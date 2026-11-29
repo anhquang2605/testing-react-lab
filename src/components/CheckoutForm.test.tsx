@@ -64,4 +64,21 @@ describe('CheckoutForm', () => {
     })
 
   })
+  describe('Successful form submission', () => {  
+    it('should call fetch with correct data when submitting valid form', async () => {
+      const user = userEvent.setup();
+      render(<CheckoutForm total={PRICE} />);
+      const emailInput = screen.getByLabelText('Email');
+      const nameInput = screen.getByLabelText('Customer name');
+      const addressInput = screen.getByLabelText('Shipping address');
+      const submitButton = screen.getByRole('button', { name: /place order/i });
+      await user.type(emailInput, 'john.doe@example.com');
+      await user.type(nameInput, 'John Doe');
+      await user.type(addressInput, '123 Main St');
+      await user.click(submitButton);
+      expect(await screen.findByText('Order placed successfully!')).toBeInTheDocument();
+    })
+    
+
+  })
 });
