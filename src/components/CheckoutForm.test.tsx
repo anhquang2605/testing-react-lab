@@ -126,6 +126,39 @@ describe('CheckoutForm', () => {
         ).toBeInTheDocument();
       })
     })
+    describe('CheckoutForm Payload Verification', () => {
+      it('should send the correct JSON payload when submitting the form', async () => {
+        let capturedBody: unknown;
+
+        // Override the handler for this test only to capture request.json()
+        server.use(
+          http.post('*/api/checkout', async ({ request }) => {
+            capturedBody = await request.json();
+
+            return HttpResponse.json({
+              success: true,
+              message: 'Order placed successfully!',
+              order: capturedBody,
+            });
+          })
+        );
+
+        const user = userEvent.setup();
+        render(<CheckoutForm total={PRICE} />);
+        await userEnterFormRight(user);
+
+        // Wait for the UI to finish submitting before asserting on the captured request
+        expect(await screen.findByText('Order placed successfully!')).toBeInTheDocument();
+
+        // Verify the exact JSON object sent to the endpoint
+        expect(capturedBody).toEqual({
+          email: 'john.doe@example.com',
+          name: 'John Doe',
+          address: '123 Main St',
+          total: PRICE
+        });
+      });
+    });
   })
 });
 
