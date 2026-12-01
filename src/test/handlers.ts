@@ -19,7 +19,30 @@ export const handlers = [
     return HttpResponse.json(mockProducts);
   }),
   http.post('*/api/checkout', async ({request}) => {
-    const body = await request.json();
+      let body: any;
+  try {
+    body = await request.json();
+  } catch {
+    return HttpResponse.json(
+      { success: false, message: 'Invalid request body.' },
+      { status: 400 }
+    );
+  }
+    if (!body) {
+      return HttpResponse.json({
+        success: false,
+        message: 'Invalid request body.',
+      }, { status: 400 });
+    } else {
+      if (!body.name || !body.email || !body.address) {
+        return HttpResponse.json({
+          success: false,
+          message: 'All fields are required.',
+        }, { status: 400 });
+      } 
+    }
+    
+
     return HttpResponse.json({
       success: true,
       message: 'Order placed successfully!',
