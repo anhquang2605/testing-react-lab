@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent, { UserEvent } from '@testing-library/user-event';
 import CheckoutForm from './CheckoutForm';
 import { server } from '../test/server';
-import {http, HttpResponse} from 'msw';
+import {delay, http, HttpResponse} from 'msw';
 
 const PRICE = 129.99;
 describe('CheckoutForm', () => {
@@ -102,7 +102,8 @@ describe('CheckoutForm', () => {
         server.use(
           http.post(
             '/api/checkout',
-            (req) => {
+            async (req) => {
+              await delay(1000);
               return HttpResponse.json(
                 {
                   success: true,
@@ -120,7 +121,9 @@ describe('CheckoutForm', () => {
         expect(
           await screen.findByText('Placing Order...')
         ).toBeInTheDocument()
-        
+        expect(
+          await screen.findByText('Order placed successfully!')
+        ).toBeInTheDocument();
       })
     })
   })
