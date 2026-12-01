@@ -107,7 +107,7 @@ describe('CheckoutForm', () => {
               return HttpResponse.json(
                 {
                   success: true,
-                  message: "order placed"
+                  message: "Order placed successfully!"
                 }
               )
             }        
