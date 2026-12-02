@@ -118,3 +118,17 @@ ex:
 
 12. Integeration testing
 - Test to make sure that everything is working together as a whole.
+
+13. simulate error
+- network error: 
+server.use(
+  http.post('*/api/checkout', () => {
+    return HttpResponse.error();
+  })
+);
+- HTTP error message:
+server.use(
+  http.post('*/api/checkout', () => {
+    return HttpResponse.error();
+  })
+);
