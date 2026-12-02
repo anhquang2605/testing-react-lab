@@ -118,9 +118,10 @@ describe('CheckoutForm', () => {
           <CheckoutForm total={PRICE} />
         )
         await userEnterFormRight(user);
+        const submitButton = screen.getByRole('button', { name: /place order/i });
         expect(
-          await screen.findByText('Placing Order...')
-        ).toBeInTheDocument()
+          submitButton
+        ).toBeDisabled();
         expect(
           await screen.findByText('Order placed successfully!')
         ).toBeInTheDocument();
