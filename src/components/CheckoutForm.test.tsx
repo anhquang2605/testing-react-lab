@@ -103,7 +103,7 @@ describe('CheckoutForm', () => {
           http.post(
             '*/api/checkout',
             async (req) => {
-              await delay(1000);
+              await delay(500);
               return HttpResponse.json(
                 {
                   success: true,
