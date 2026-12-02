@@ -160,6 +160,17 @@ describe('CheckoutForm', () => {
         });
       });
     });
+    describe('CheckoutForm display error message when no API call can be made', async () => {
+      server.use(
+        http.post('*/api/checkout', () => {
+          return HttpResponse.error();
+        })
+      )
+      const user = userEvent.setup();
+      render(<CheckoutForm total={PRICE} />);
+      await userEnterFormRight(user);
+      expect(await screen.findByText('Unable to place your order. Please try again.')).toBeInTheDocument();
+    })
   })
 });
 
