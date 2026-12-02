@@ -84,7 +84,7 @@ describe('CheckoutForm', () => {
     describe('Failed API call', () => {
       it('should display error message when API call fails', async () => {
         server.use(
-          http.post('/api/checkout', (req) => {
+          http.post('*/api/checkout', (req) => {
             return HttpResponse.json({
               success: false,
               message: 'Checkout failed',
@@ -101,7 +101,7 @@ describe('CheckoutForm', () => {
       it('should display loading state briefly', async () => {
         server.use(
           http.post(
-            '/api/checkout',
+            '*/api/checkout',
             async (req) => {
               await delay(1000);
               return HttpResponse.json(
