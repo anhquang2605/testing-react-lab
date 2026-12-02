@@ -118,7 +118,7 @@ describe('CheckoutForm', () => {
           <CheckoutForm total={PRICE} />
         )
         await userEnterFormRight(user);
-        const submitButton = screen.getByRole('button', { name: /place order/i });
+        const submitButton = screen.getByRole('button', { name: 'Placing Order...' });
         expect(
           submitButton
         ).toBeDisabled();
