@@ -26,7 +26,7 @@ const performSearchSetup = async () => {
     let capturedCategory: string | null = null;
     let capturedSort: string | null = null;
     server.use(
-        http.get('*/api/products', async ({ request }) => {
+        http.get('*/api/products2', async ({ request }) => {
             const url = new URL(request.url);
             const category = url.searchParams.get('category');
             const sort = url.searchParams.get('sort');
