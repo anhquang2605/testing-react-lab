@@ -23,6 +23,27 @@ describe('ProductSearch', () => {
 
         })
     })
+    describe('testing the product search category', () => {
+        it('should only fetch products in the selected category', async () => {
+            const captured = await performSearchSetup();
+            const user = userEvent.setup();
+            render(<ProductSearch />);
+            await user.selectOptions(screen.getByLabelText('Category'), 'electronics');
+            await user.click(screen.getByRole('button', { name: /search/i }));
+            expect(captured.category).toBe('electronics');
+        })
+    })
+    describe('Testing if products are displayed after search', () => {
+        it('should display products after search', async () => {
+            const user = userEvent.setup();
+            render(<ProductSearch />);
+            await user.selectOptions(screen.getByLabelText('Category'), 'all');
+            await user.click(screen.getByRole('button', { name: /search/i }));
+            for (const product of mockProducts2) {
+                expect(await screen.findByText(product.name)).toBeInTheDocument();
+            }
+        })
+    })
 })
 
 const performSearchSetup = () => {
