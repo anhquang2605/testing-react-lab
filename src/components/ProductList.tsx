@@ -24,7 +24,7 @@ export default function ProductList() {
           throw new Error('Failed to fetch products');
         }
 
-        const data: Product[] = await response.json();
+        const data: Product[] = await response.json().then((res) => res.products);
 
         setProducts(data);
       } catch {
@@ -49,7 +49,7 @@ export default function ProductList() {
     <section>
       <h1>Products</h1>
 
-      {products.length > 0 ? products.map((product) => (
+      {products && products.length > 0 ? products.map((product) => (
         <article key={product.id}>
           <h2>{product.name}</h2>
           <p>${product.price.toFixed(2)}</p>

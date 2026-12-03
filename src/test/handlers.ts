@@ -29,7 +29,9 @@ export const mockProducts2 = [
 ]
 export const handlers = [
   http.get('*/api/products', () => {
-    return HttpResponse.json(mockProducts);
+    return HttpResponse.json({
+      products: mockProducts,
+    });
   }),
   http.get('*/api/products2', ({request}) => {
     const url = new URL(request.url);
@@ -38,7 +40,7 @@ export const handlers = [
       const filteredProducts = mockProducts2.filter((product) => product.category === category);
       return HttpResponse.json({ products: filteredProducts });
     }
-    return HttpResponse.json(mockProducts2);
+    return HttpResponse.json({ products: mockProducts2 });
   }),
   http.post('*/api/checkout', async ({request}) => {
       let body: any;
