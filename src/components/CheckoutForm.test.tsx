@@ -174,6 +174,25 @@ describe('CheckoutForm', () => {
         })
       
     })
+    describe('check content header', () => {
+      it('should have content-type header set to application/json', async () => {
+        let capturedHeaders: HeadersInit | undefined;
+
+        server.use(
+          http.post('*/api/checkout', async ({ request }) => {
+            capturedHeaders = request.headers;
+            return HttpResponse.json({
+              success: true,
+              message: 'Order placed successfully!',
+            });
+          })
+        )
+        let user = userEvent.setup();
+        render(<CheckoutForm total={PRICE} />);
+        await userEnterFormRight(user);
+        expect(capturedHeaders).toBe('application/json');
+      })
+    })
   })
 });
 
