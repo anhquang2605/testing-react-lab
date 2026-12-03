@@ -176,11 +176,11 @@ describe('CheckoutForm', () => {
     })
     describe('check content header', () => {
       it('should have content-type header set to application/json', async () => {
-        let capturedHeaders: HeadersInit | undefined;
+        let capturedHeaders: string | null;
 
         server.use(
           http.post('*/api/checkout', async ({ request }) => {
-            capturedHeaders = request.headers;
+            capturedHeaders = request.headers.get('Content-Type');
             return HttpResponse.json({
               success: true,
               message: 'Order placed successfully!',
