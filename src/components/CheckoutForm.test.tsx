@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent, { UserEvent } from '@testing-library/user-event';
 import CheckoutForm from './CheckoutForm';
 import { server } from '../test/server';
@@ -176,11 +176,11 @@ describe('CheckoutForm', () => {
     })
     describe('check content header', () => {
       it('should have content-type header set to application/json', async () => {
-        let capturedHeaders: string | null;
+        let capturedHeaders: string | null = null;
 
         server.use(
           http.post('*/api/checkout', async ({ request }) => {
-            capturedHeaders = request.headers.get('Content-Type');
+            capturedHeaders = await request.headers.get('Content-Type');
             return HttpResponse.json({
               success: true,
               message: 'Order placed successfully!',
