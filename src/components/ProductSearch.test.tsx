@@ -8,10 +8,14 @@ import {delay, http, HttpResponse} from 'msw';
 describe('ProductSearch', () => {
     describe('testing the product search category', () => {
         it('should fetch products based on selected category', async () => {
-            let capturedCategory: string | null = null;
-            let capturedSort: string | null = null;
+           
             const user = userEvent.setup();
             render(<ProductSearch />);
+            const categorySelect = screen.getByLabelText('Category');
+            const searchButton = screen.getByRole('button', { name: /search/i });
+            await user.click(searchButton);
+            let {capturedCategory, capturedSort} = await performSearchSetup();
+            expect(capturedCategory).toBe('all');
 
         })
     })

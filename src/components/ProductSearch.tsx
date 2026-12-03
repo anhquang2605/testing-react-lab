@@ -24,7 +24,7 @@ export default function ProductSearch() {
       });
 
       const response = await fetch(
-        `/api/products?${params.toString()}`
+        `/api/products2?${params.toString()}`
       );
 
       if (!response.ok) {

@@ -13,10 +13,32 @@ export const mockProducts = [
     price: 79.99,
   },
 ];
-
+export const mockProducts2 = [
+   {
+    id: 'product-1',
+    name: 'Wireless Gaming Mouse',
+    price: 29.99,
+    category: 'electronics',
+  },
+  {
+    id: 'product-2',
+    name: 'Bikini Swimsuit',
+    price: 79.99,
+    category: 'clothing',
+  },
+]
 export const handlers = [
   http.get('*/api/products', () => {
     return HttpResponse.json(mockProducts);
+  }),
+  http.get('*/api/products2', ({request}) => {
+    const url = new URL(request.url);
+    const category = url.searchParams.get('category');
+    if (category && category !== 'all') {
+      const filteredProducts = mockProducts2.filter((product) => product.category === category);
+      return HttpResponse.json({ products: filteredProducts });
+    }
+    return HttpResponse.json(mockProducts2);
   }),
   http.post('*/api/checkout', async ({request}) => {
       let body: any;
