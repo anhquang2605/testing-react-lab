@@ -9,7 +9,7 @@ import { mockProducts2 } from '../test/handlers';
 describe('ProductSearch', () => {
     describe('testing the product search category', () => {
         it('should fetch products based on selected category', async () => {
-            const captured = await performSearchSetup();
+            const captured = performSearchSetup();
             const user = userEvent.setup();
             render(<ProductSearch />);
 
@@ -20,17 +20,19 @@ describe('ProductSearch', () => {
             await user.click(searchButton);
           
             expect(captured.category).toBe('all');
+            expect(captured.sort).toBe('price');
 
         })
     })
     describe('testing the product search category', () => {
         it('should only fetch products in the selected category', async () => {
-            const captured = await performSearchSetup();
+            const captured = performSearchSetup();
             const user = userEvent.setup();
             render(<ProductSearch />);
             await user.selectOptions(screen.getByLabelText('Category'), 'electronics');
             await user.click(screen.getByRole('button', { name: /search/i }));
             expect(captured.category).toBe('electronics');
+            expect(captured.sort).toBe('price');
         })
     })
     describe('Testing if products are displayed after search', () => {
