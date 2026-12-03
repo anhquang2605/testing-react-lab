@@ -13,6 +13,7 @@ describe('ProductSearch', () => {
             render(<ProductSearch />);
             const categorySelect = screen.getByLabelText('Category');
             const searchButton = screen.getByRole('button', { name: /search/i });
+            await user.selectOptions(categorySelect, 'all');
             await user.click(searchButton);
             let {capturedCategory, capturedSort} = await performSearchSetup();
             expect(capturedCategory).toBe('all');
