@@ -59,9 +59,9 @@ export default function ProductSearch() {
       {loading && <p>Loading products...</p>}
 
       <ul>
-        {products.map((product) => (
+        {products.length >= 1 ? products.map((product) => (
           <li key={product.id}>{product.name}</li>
-        ))}
+        )) : <p>No products found.</p>}
       </ul>
     </div>
   );
