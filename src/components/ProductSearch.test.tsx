@@ -81,6 +81,21 @@ describe('ProductSearch', () => {
             expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Please try again.');
         })
     })
+    describe('Testing for network error', () => {
+        it('should display error state if network error occurs', async () => {
+            server.use(
+                http.get('*/api/products2', () => {
+                return HttpResponse.error();
+            }));
+            const user = userEvent.setup();
+            render(<ProductSearch />);
+            const categorySelect = screen.getByLabelText('Category');
+            const searchButton = screen.getByRole('button', { name: /search/i });
+            await user.selectOptions(categorySelect, 'all');
+            await user.click(searchButton);
+            expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Please try again.');
+        })
+    })
 })
 
 const performSearchSetup = () => {
