@@ -62,6 +62,8 @@ export default function ProductSearch() {
 
       {loading && <p>Loading products...</p>}
 
+      {error && <p role="alert">{error}</p>}
+
       <ul>
         {products.length >= 1 ? products.map((product) => (
           <li key={product.id}>{product.name}</li>
