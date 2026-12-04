@@ -10,12 +10,14 @@ interface Product {
 }
 
 export default function ProductSearch() {
+  const [error, setError] = useState('');
   const [category, setCategory] = useState('all');
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(false);
 
   const handleSearch = async () => {
     setLoading(true);
+    setError('');
 
     try {
       const params = new URLSearchParams({
@@ -33,6 +35,8 @@ export default function ProductSearch() {
 
       const data = await response.json();
       setProducts(data.products);
+    } catch {
+      setError('Something went wrong. Please try again.');
     } finally {
       setLoading(false);
     }
