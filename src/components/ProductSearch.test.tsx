@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, waitForElementToBeRemoved } from '@testing-library/react';
 import userEvent, { UserEvent } from '@testing-library/user-event';
 import ProductSearch from './ProductSearch';
 import { server } from '../test/server';
@@ -60,7 +60,10 @@ describe('ProductSearch', () => {
             render(<ProductSearch />);
             await user.selectOptions(screen.getByLabelText('Category'), 'all');
             await user.click(screen.getByRole('button', { name: /search/i }));
-            expect(await screen.findByText("Loading products...")).toBeInTheDocument();
+            expect(screen.getByText("Loading products...")).toBeInTheDocument();
+            await waitForElementToBeRemoved(() =>
+                  screen.queryByText('Loading products...')
+            );
         })              
     })
     describe('Testing for the error state', () => {
