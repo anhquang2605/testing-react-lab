@@ -46,6 +46,24 @@ describe('ProductSearch', () => {
             }
         })
     })
+    describe('Testing for the loading state', () => {
+        it('should display loading state while fetching products', async () => {
+            server.use(
+                http.get('*/api/products2', ({ request }) => {
+                    delay(500);
+                    return HttpResponse.json({
+                        products: mockProducts2,
+                    });
+                })
+            )
+            const user = userEvent.setup();
+            render(<ProductSearch />);
+            await user.selectOptions(screen.getByLabelText('Category'), 'all');
+            await user.click(screen.getByRole('button', { name: /search/i }));
+            expect(await screen.findByText(/loading products/i)).toBeInTheDocument();
+        })
+                
+    })
 })
 
 const performSearchSetup = () => {
