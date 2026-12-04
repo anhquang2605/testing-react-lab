@@ -63,6 +63,24 @@ describe('ProductSearch', () => {
             expect(await screen.findByText("Loading products...")).toBeInTheDocument();
         })              
     })
+    describe('Testing for the error state', () => {
+        it('should display error state if fetch fails', async () => {
+            server.use(
+                http.get('*/api/products2', () => {
+                return HttpResponse.json(
+                { message: 'Server error' },
+                { status: 500 }
+                );
+            }));
+            const user = userEvent.setup();
+            render(<ProductSearch />);
+            const categorySelect = screen.getByLabelText('Category');
+            const searchButton = screen.getByRole('button', { name: /search/i });
+            await user.selectOptions(categorySelect, 'all');
+            await user.click(searchButton);
+            expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Please try again.');
+        })
+    })
 })
 
 const performSearchSetup = () => {
