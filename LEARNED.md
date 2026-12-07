@@ -137,5 +137,7 @@ server.use(
 15. This is a useful JavaScript concept: object references and asynchronous execution. You'll encounter it frequently when testing API requests. always use object reference to return from a function especially when dealing with async function
 
 ### Playwright
+![alt text](image-1.png)
 16. page.locator('element name'): to find html element within the page
 17. page can be obtained from the test
+18. Prefer getByRole() and getByLabel() because they resemble how real users interact with your application.
