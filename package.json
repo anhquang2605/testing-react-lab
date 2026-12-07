@@ -10,7 +10,8 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "play": "playwright test"
+    "play": "playwright test",
+    "play:headed": "playwright test --headed"
   },
   "dependencies": {
     "next": "16.4.6",
