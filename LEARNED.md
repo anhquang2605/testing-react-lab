@@ -135,3 +135,6 @@ server.use(
 
 14. When you destructure a property, you get its current value. You don't maintain a live connection to that property.
 15. This is a useful JavaScript concept: object references and asynchronous execution. You'll encounter it frequently when testing API requests. always use object reference to return from a function especially when dealing with async function
+
+### Playwright
+16. page.
