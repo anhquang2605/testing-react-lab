@@ -14,14 +14,14 @@
 ```
 Error: expect(locator).toHaveText(expected) failed
 
-Locator: getByRole('heading', { name: 'Counter' })
+Locator: getByRole('heading', { name: /Counter:/ })
 Expected: "Counter: 0"
 Timeout: 5000ms
 Error: element(s) not found
 
 Call log:
-  - Expect "toHaveText" getByRole('heading', { name: 'Counter' }) with timeout 5000ms
-  - waiting for getByRole('heading', { name: 'Counter' })
+  - Expect "toHaveText" getByRole('heading', { name: /Counter:/ }) with timeout 5000ms
+  - waiting for getByRole('heading', { name: /Counter:/ })
 
 ```
 
@@ -45,13 +45,13 @@ Call log:
   5  |   const desButton = page.getByRole('button', {name: 'Decrement'});
   6  |   const resetButton = page.getByRole('button', {name: 'Reset'});
   7  |   await page.goto('/');
-> 8  |   await expect(page.getByRole('heading', { name: "Counter" })).toHaveText('Counter: 0');
-     |                                                                ^ Error: expect(locator).toHaveText(expected) failed
+> 8  |   await expect(page.getByRole('heading', { name: /Counter:/ })).toHaveText('Counter: 0');
+     |                                                                 ^ Error: expect(locator).toHaveText(expected) failed
   9  |   await inButton.click();
-  10 |   await expect(page.getByRole('heading', { name: "Counter" })).toHaveText('Counter: 1');
+  10 |   await expect(page.getByRole('heading', { name: /Counter:/ })).toHaveText('Counter: 1');
   11 |   await inButton.click();
-  12 |   await expect(page.getByRole('heading', { name: "Counter" })).toHaveText('Counter: 2');
+  12 |   await expect(page.getByRole('heading', { name: /Counter:/ })).toHaveText('Counter: 2');
   13 |   await resetButton.click();
-  14 |   await expect(page.getByRole('heading', { name: "Counter" })).toHaveText('Counter: 0');
+  14 |   await expect(page.getByRole('heading', { name: /Counter:/ })).toHaveText('Counter: 0');
   15 | })
 ```
