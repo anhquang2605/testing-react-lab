@@ -1,10 +1,9 @@
 'use client';
-import LoginForm from "@/components/LoginForm";
-import Counter from "@/components/Counter";
-import Image from "next/image";
+import NewLoginForm from "@/components/NewLoginForm";
 
 export default function Home() {
   return (
-    <Counter/>
+    <NewLoginForm/>
   );
 }
+
