@@ -38,4 +38,14 @@ test.describe('NewLoginForm E2E Tests', () => {
         await submitButton.click();
         await expect(page.getByText('Login successful!')).toBeVisible();
     })
+    test('should display error message for invalid credentials', async ({page}) => {
+        await page.goto('/');
+        const submitButton = page.getByRole('button', {name: 'Login'});
+        const emailInput = page.getByLabel('Email');
+        const passwordInput = page.getByLabel('Password');
+        await emailInput.fill('anh@eosits.com');
+        await passwordInput.fill('wrongpassword123');
+        await submitButton.click();
+        await expect(page.getByText('Invalid email or password.')).toBeVisible();
+    })
 })
