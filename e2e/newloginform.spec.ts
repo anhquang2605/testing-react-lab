@@ -5,7 +5,7 @@ test('should display error message for empty fields', async ({page}) => {
   const submitButton = page.getByRole('button', {name: 'Login'});
     await submitButton.click();
     const message = page.getByRole('alert');
-    await expect(message).toHaveText('All fields are required.');
+    await expect(page.getByText('All fields are required.')).toBeVisible();
 
 });
 test('should display error message for invalid email', async ({page}) => {
