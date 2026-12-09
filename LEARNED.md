@@ -142,3 +142,4 @@ server.use(
 17. page can be obtained from the test
 18. Prefer getByRole() and getByLabel() because they resemble how real users interact with your application.
 19. page.route('path', handler) like server.use in MSW. will over ride all the server handlers. with the provided route into the handler, use await route.fullfil() to simulate response of an api call to that provided path
+20. route.abort() to represent server fail or network error

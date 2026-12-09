@@ -23,7 +23,15 @@ test.describe('Product List E2E Tests', () => {
             });
         });
         await page.goto('/');
-        await expect(page.getByRole('alert')).toHaveText('Unable to load products.');
+        await expect(page.getByText('Unable to load products.')).toBeVisible();
+    });
+    //Test 3: network error
+    test('should display an error message when there is a network error', async ({page}) => {
+        await page.route('**/api/products', async (route) => {
+            await route.abort();
+        });
+        await page.goto('/');
+        await expect(page.getByText('Unable to load products.')).toBeVisible();
     })
 });
 
