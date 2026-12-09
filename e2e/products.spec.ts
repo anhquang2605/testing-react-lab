@@ -6,13 +6,25 @@ const MOCK_PRODUCTS = [
 test.describe('Product List E2E Tests', () => {
     //Test 1: Successful API response
     test('should display products fetched from the API', async ({page}) => {
-        await page.goto('/');
         await mockAPIPost(page);
+        await page.goto('/');
         for (const product of MOCK_PRODUCTS) {
             await expect(page.getByText(product.name)).toBeVisible();
             await expect(page.getByText(`$${product.price.toFixed(2)}`)).toBeVisible();
         }
     });
+    //Test 2: API failure
+    test('should display an error message when the API fails', async ({page}) => {
+        await page.route('**/api/products', async (route) => {
+            await route.fulfill({
+                body: JSON.stringify({ error: 'Internal Server Error' }),
+                contentType: 'application/json',
+                status: 500,
+            });
+        });
+        await page.goto('/');
+        await expect(page.getByRole('alert')).toHaveText('Unable to load products.');
+    })
 });
 
 const mockAPIPost = async (page: Page) => {

@@ -26,12 +26,7 @@ Call log:
 ```
 
 ```yaml
-- heading "Login" [level=1]
-- text: Email
-- textbox "Email"
-- text: Password
-- textbox "Password"
-- button "Login"
+- alert: Unable to load products.
 - alert
 ```
 
