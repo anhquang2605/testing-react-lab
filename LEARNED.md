@@ -141,3 +141,4 @@ server.use(
 16. page.locator('element name'): to find html element within the page
 17. page can be obtained from the test
 18. Prefer getByRole() and getByLabel() because they resemble how real users interact with your application.
+19. page.route('path', handler) like server.use in MSW. will over ride all the server handlers. with the provided route into the handler, use await route.fullfil() to simulate response of an api call to that provided path

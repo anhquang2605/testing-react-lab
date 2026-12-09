@@ -1,9 +1,9 @@
 'use client';
-import NewLoginForm from "@/components/NewLoginForm";
+import PlaywrightProductList from '@/components/PlayWrightProductList';
 
 export default function Home() {
   return (
-    <NewLoginForm/>
+    <PlaywrightProductList/>
   );
 }
 
