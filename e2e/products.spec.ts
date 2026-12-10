@@ -32,14 +32,12 @@ test.describe('Product List E2E Tests', () => {
             await route.abort();
         });
         await page.goto('/');
-        //this is because of the strict mode enforced by e2e, cannot use role = alert, so we will use getByText instead
         await expect(page.getByText('Unable to load products.')).toBeVisible();
     })
     //Test 4: Loading state
     test('should display a loading message while fetching products', async ({page}) => {
         // Delay the API response by 2 seconds
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-        await mockAPIGet(page);
+        await mockAPIGet(page, true);
         await page.goto('/');
         await expect(page.getByText('Loading products...')).toBeVisible();
         await expect(page.getByText('Loading products...')).not.toBeVisible();
@@ -50,8 +48,11 @@ test.describe('Product List E2E Tests', () => {
     })
 });
 
-const mockAPIGet = async (page: Page) => {
+const mockAPIGet = async (page: Page, isDelayed: boolean = false) => {
      await page.route('**/api/products', async (route) => {
+            if (isDelayed) {
+                 await new Promise((resolve) => setTimeout(resolve, 2000));
+            }
             const jsonResponse = {
                 products: MOCK_PRODUCTS,
             };
