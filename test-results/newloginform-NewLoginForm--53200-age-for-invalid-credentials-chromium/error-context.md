@@ -26,9 +26,12 @@ Call log:
 
 ```yaml
 - generic [active] [ref=e1]:
-  - alert [ref=e2]: Unable to load products.
-  - button "Open Next.js Dev Tools" [ref=e8] [cursor=pointer]
-  - alert [ref=e12]
+  - main [ref=e2]:
+    - heading "Welcome to Pet Store" [level=1] [ref=e3]
+    - link "View Products" [ref=e4] [cursor=pointer]:
+      - /url: /products
+  - button "Open Next.js Dev Tools" [ref=e10] [cursor=pointer]
+  - alert [ref=e14]
 ```
 
 # Test source

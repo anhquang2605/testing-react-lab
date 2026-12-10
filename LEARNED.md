@@ -153,3 +153,4 @@ page.url()	Get the current URL
 page.goBack()	Navigate backward
 page.goForward()	Navigate forward
 page.waitForURL()	Wait for a URL change
+toHaveURL()

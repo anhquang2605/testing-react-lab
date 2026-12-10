@@ -26,7 +26,10 @@ Call log:
 ```
 
 ```yaml
-- alert: Unable to load products.
+- main:
+  - heading "Welcome to Pet Store" [level=1]
+  - link "View Products":
+    - /url: /products
 - alert
 ```
 
