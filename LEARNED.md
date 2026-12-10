@@ -143,3 +143,13 @@ server.use(
 18. Prefer getByRole() and getByLabel() because they resemble how real users interact with your application.
 19. page.route('path', handler) like server.use in MSW. will over ride all the server handlers. with the provided route into the handler, use await route.fullfil() to simulate response of an api call to that provided path
 20. route.abort() to represent server fail or network error
+21. Important play wright methods
+2. Important Playwright methods
+Method	Purpose
+page.goto('/')	Navigate to a page
+page.getByRole('link')	Find a link
+page.getByRole('button')	Find a button
+page.url()	Get the current URL
+page.goBack()	Navigate backward
+page.goForward()	Navigate forward
+page.waitForURL()	Wait for a URL change
