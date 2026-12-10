@@ -6,7 +6,7 @@ const MOCK_PRODUCTS = [
 test.describe('Product List E2E Tests', () => {
     //Test 1: Successful API response
     test('should display products fetched from the API', async ({page}) => {
-        await mockAPIPost(page);
+        await mockAPIGet(page);
         await page.goto('/');
         for (const product of MOCK_PRODUCTS) {
             await expect(page.getByText(product.name)).toBeVisible();
@@ -39,7 +39,7 @@ test.describe('Product List E2E Tests', () => {
     test('should display a loading message while fetching products', async ({page}) => {
         // Delay the API response by 2 seconds
         await new Promise((resolve) => setTimeout(resolve, 2000));
-        await mockAPIPost(page);
+        await mockAPIGet(page);
         await page.goto('/');
         await expect(page.getByText('Loading products...')).toBeVisible();
         await expect(page.getByText('Loading products...')).not.toBeVisible();
@@ -50,7 +50,7 @@ test.describe('Product List E2E Tests', () => {
     })
 });
 
-const mockAPIPost = async (page: Page) => {
+const mockAPIGet = async (page: Page) => {
      await page.route('**/api/products', async (route) => {
             const jsonResponse = {
                 products: MOCK_PRODUCTS,
