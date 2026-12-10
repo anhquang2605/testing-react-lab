@@ -27,11 +27,26 @@ Call log:
 ```yaml
 - generic [active] [ref=e1]:
   - main [ref=e2]:
-    - heading "Welcome to Pet Store" [level=1] [ref=e3]
-    - link "View Products" [ref=e4] [cursor=pointer]:
-      - /url: /products
-  - button "Open Next.js Dev Tools" [ref=e10] [cursor=pointer]
-  - alert [ref=e14]
+    - heading "Pet Store Products" [level=1] [ref=e3]
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - heading "Gaming Mouse" [level=2] [ref=e6]
+        - paragraph [ref=e7]: $29.99
+        - button "Add to Cart" [ref=e8]
+      - generic [ref=e9]:
+        - heading "Mechanical Keyboard" [level=2] [ref=e10]
+        - paragraph [ref=e11]: $79.99
+        - button "Add to Cart" [ref=e12]
+      - generic [ref=e13]:
+        - heading "Gaming Headset" [level=2] [ref=e14]
+        - paragraph [ref=e15]: $59.99
+        - button "Add to Cart" [ref=e16]
+    - region "Shopping Cart" [ref=e17]:
+      - heading "Shopping Cart" [level=2] [ref=e18]
+      - paragraph [ref=e19]: "Items in cart: 0"
+      - paragraph [ref=e20]: "Total: $0.00"
+  - button "Open Next.js Dev Tools" [ref=e26] [cursor=pointer]
+  - alert [ref=e30]
 ```
 
 # Test source

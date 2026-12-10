@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 
-interface Product {
+export interface Product {
     id: number;
     name: string;
     price: number;
 }
 
-const products: Product[] = [
+export const products: Product[] = [
     { id: 1, name: 'Gaming Mouse', price: 29.99 },
     { id: 2, name: 'Mechanical Keyboard', price: 79.99 },
     { id: 3, name: 'Gaming Headset', price: 59.99 },
@@ -39,8 +39,8 @@ export default function ShoppingCart() {
                 ))}
             </section>
 
-            <section>
-                <h2>Shopping Cart</h2>
+            <section aria-labelledby="cart-heading">
+                <h2 id="cart-heading">Shopping Cart</h2>
                 <p>Items in cart: {cart.length}</p>
 
                 {cart.map((product, index) => (

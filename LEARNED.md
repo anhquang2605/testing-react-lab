@@ -154,3 +154,6 @@ page.goBack()	Navigate backward
 page.goForward()	Navigate forward
 page.waitForURL()	Wait for a URL change
 toHaveURL()
+23. Get a certain section then find within the section
+const cart = page.getByRole('region', { name: 'Shopping Cart' });
+cart.getByText

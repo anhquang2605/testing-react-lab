@@ -27,9 +27,20 @@ Call log:
 
 ```yaml
 - main:
-  - heading "Welcome to Pet Store" [level=1]
-  - link "View Products":
-    - /url: /products
+  - heading "Pet Store Products" [level=1]
+  - heading "Gaming Mouse" [level=2]
+  - paragraph: $29.99
+  - button "Add to Cart"
+  - heading "Mechanical Keyboard" [level=2]
+  - paragraph: $79.99
+  - button "Add to Cart"
+  - heading "Gaming Headset" [level=2]
+  - paragraph: $59.99
+  - button "Add to Cart"
+  - region "Shopping Cart":
+    - heading "Shopping Cart" [level=2]
+    - paragraph: "Items in cart: 0"
+    - paragraph: "Total: $0.00"
 - alert
 ```
 
