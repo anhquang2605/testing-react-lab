@@ -166,3 +166,6 @@ getByLabel()	Locate a control through its label
 getByRole()	Locate elements by accessible role
 toHaveValue()	Verify the selected value
 toHaveText()	Verify displayed text
+
+25. working with list items
+  const productList = page.locator('#product-list').getByRole('listitem');

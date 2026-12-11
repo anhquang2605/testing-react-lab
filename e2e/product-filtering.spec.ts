@@ -3,7 +3,7 @@ test.describe('Product filtering tests', () => {
     //Test 1: Initial product list
     test('Product filtering test', async ({ page }) => {
         await page.goto('/');
-        const heading = await page.locator('h1');
+        const heading = await page.getByRole('heading', { name: 'Product Catalog' });
         await expect(heading).toHaveText('Product Catalog');
         const selector = await page.getByLabel('Category');
         await expect(selector).toHaveValue('all');
@@ -31,5 +31,14 @@ test.describe('Product filtering tests', () => {
         await expect(productList.first()).toHaveText('Gaming Headset - $59.99');
         await expect(productList.nth(1)).toHaveText('USB Microphone - $49.99');
         await expect(productList.last()).toHaveText('Webcam - $89.99');
+    })
+    //Test 4: Filter products by category all
+    test('Reset filter to show all products', async ({ page }) => {
+        await page.goto('/');
+        const selector = await page.getByLabel('Category');
+        await selector.selectOption('electronics');
+        await selector.selectOption('all');
+        const productList = page.locator('#product-list').getByRole('listitem');
+        await expect(productList).toHaveCount(5);
     })
 })
