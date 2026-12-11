@@ -7,7 +7,8 @@ test.describe('Product filtering tests', () => {
         await expect(heading).toHaveText('Product Catalog');
         const selector = await page.getByLabel('Category');
         await expect(selector).toHaveValue('all');
-        const productList = page.getByRole('list', { name: 'product-list' });
+        const productList = page.locator('#product-list');
         await expect(productList).toHaveCount(5);
+        //await expect(productList).toHaveText('Gaming Mouse - $29.99');
     })
 })
