@@ -45,7 +45,7 @@ export default function ProductFiltering() {
 
             <p>Showing {filteredProducts.length} products</p>
 
-            <ul>
+            <ul id="product-list">
                 {filteredProducts.map((product) => (
                     <li key={product.id}>
                         {product.name} - ${product.price.toFixed(2)}
