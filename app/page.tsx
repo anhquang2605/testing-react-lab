@@ -1,10 +1,9 @@
 'use client';
-//import PlaywrightProductList from '@/components/PlayWrightProductList';
-import Link from 'next/link';
-import ShoppingCart from '@/components/ShoppingCart';
+
+import ProductFiltering from '@/src/components/ProductFiltering';
 export default function Home() {
   return (
-    <ShoppingCart/>
+    <ProductFiltering />
 /*      <main>
       <h1>Welcome to Pet Store</h1>
 
