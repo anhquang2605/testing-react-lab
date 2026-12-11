@@ -157,3 +157,12 @@ toHaveURL()
 23. Get a certain section then find within the section
 const cart = page.getByRole('region', { name: 'Shopping Cart' });
 cart.getByText
+
+24. Part 1 — Understanding dropdown testing
+Playwright provides several useful methods for interacting with dropdowns.
+Method	Purpose
+selectOption()	Select an option from a native HTML <select>
+getByLabel()	Locate a control through its label
+getByRole()	Locate elements by accessible role
+toHaveValue()	Verify the selected value
+toHaveText()	Verify displayed text
