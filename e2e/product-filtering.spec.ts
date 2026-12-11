@@ -11,6 +11,17 @@ test.describe('Product filtering tests', () => {
         await expect(productList).toHaveCount(5);
         //await expect(productList).toHaveText('Gaming Mouse - $29.99');
     })
+    //Test 2: Filter products by category accessories
+    test('Filter products by category accessories', async ({ page }) => {
+        await page.goto('/');
+        const selector = await page.getByLabel('Category');
+        await selector.selectOption('accessories');
+        const productList = page.locator('#product-list').getByRole('listitem');
+        await expect(productList).toHaveCount(2);
+        await expect(productList.first()).toHaveText('Gaming Mouse - $29.99');
+        await expect(productList.last()).toHaveText('Mechanical Keyboard - $79.99');
+    })
+    //Test 3: Filter products by category electronics
     test('Filter products by category electronics', async ({ page }) => {
         await page.goto('/');
         const selector = await page.getByLabel('Category');
