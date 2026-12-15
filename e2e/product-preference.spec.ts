@@ -22,7 +22,20 @@ test.describe('Product Preferences', () => {
         await expect(thelist).toHaveCount(2);
         const filteredProducts = products.filter(product => product.gaming);
         for (let i = 0; i < filteredProducts.length; i++) {
-            await expect(thelist.nth(i)).toHaveText(`${filteredProducts[i].name} - $${filteredProducts[i].price}`);
+            await expect(thelist.nth(i)).toHaveText(`${filteredProducts[i].name} - $${filteredProducts[i].price.toFixed(2)}`);
         }
+    })
+    //Test 3 - Multiple check boxes
+    test('should filter out both gaming and wireless',async ({page}) => {
+        await page.goto('/');
+        const gamingCheckbox = page.getByLabel('Gaming');
+        const wirelessCheckbox = page.getByLabel("Wireless");
+        await gamingCheckbox.check();
+        await wirelessCheckbox.check();
+        const thelist = page.locator('#product-list').getByRole('listitem');
+        const filteredProducts = products.filter(product => product.gaming && product.wireless);
+        await expect(thelist).toHaveText(`${filteredProducts[0].name} - ${filteredProducts[0].price.toFixed(2)}`)
+        await expect(thelist).toHaveCount(1);
+
     })
 })
