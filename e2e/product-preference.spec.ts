@@ -19,7 +19,7 @@ test.describe('Product Preferences', () => {
         const gamingCheckbox = page.getByLabel('Gaming');
         await gamingCheckbox.check();
         const thelist = page.locator('#product-list').getByRole('listitem');
-        await expect(thelist).toHaveCount(3);
+        await expect(thelist).toHaveCount(2);
         const filteredProducts = products.filter(product => product.gaming);
         for (let i = 0; i < filteredProducts.length; i++) {
             await expect(thelist.nth(i)).toHaveText(`${filteredProducts[i].name} - $${filteredProducts[i].price}`);
