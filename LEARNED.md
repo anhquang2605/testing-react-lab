@@ -169,3 +169,13 @@ toHaveText()	Verify displayed text
 
 25. working with list items
   const productList = page.locator('#product-list').getByRole('listitem');
+
+26. Check box and radio
+Important Playwright methods
+Method	Purpose
+check()	Select a checkbox or radio button
+uncheck()	Deselect a checkbox
+toBeChecked()	Verify an option is selected
+not.toBeChecked()	Verify an option is not selected
+isChecked()	Returns a boolean indicating selection state
+click()	Simulates a normal click
