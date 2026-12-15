@@ -179,3 +179,11 @@ toBeChecked()	Verify an option is selected
 not.toBeChecked()	Verify an option is not selected
 isChecked()	Returns a boolean indicating selection state
 click()	Simulates a normal click
+
+27. Playwright can handle browser dialogs through the page.on('dialog') event.
+
+There are three common dialog types:
+Dialog	Purpose	Playwright action
+alert	Displays a message	dialog.accept()
+confirm	Asks the user to confirm	dialog.accept() or dialog.dismiss()
+prompt	Requests text input	dialog.accept('Your text')
