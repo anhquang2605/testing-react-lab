@@ -1,9 +1,8 @@
 'use client';
-
-import ProductFiltering from '@/src/components/ProductFiltering';
+import ProductPreferences from '@/src/components/ProductPreferences';
 export default function Home() {
   return (
-    <ProductFiltering />
+    <ProductPreferences />
 /*      <main>
       <h1>Welcome to Pet Store</h1>
 
