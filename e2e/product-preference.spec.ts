@@ -10,7 +10,7 @@ test.describe('Product Preferences', () => {
         const wirelessCheckbox = page.getByLabel('Wireless');
         await expect(gamingCheckbox).not.toBeChecked();
         await expect(wirelessCheckbox).not.toBeChecked();
-        const defaultRadio = page.getByLabel('Default');
+        const defaultRadio = page.getByRole('radio', {name: 'default'});
         await expect(defaultRadio).toBeChecked();
     })
     //Test 2 — Gaming checkboxes
@@ -34,8 +34,38 @@ test.describe('Product Preferences', () => {
         await wirelessCheckbox.check();
         const thelist = page.locator('#product-list').getByRole('listitem');
         const filteredProducts = products.filter(product => product.gaming && product.wireless);
-        await expect(thelist).toHaveText(`${filteredProducts[0].name} - ${filteredProducts[0].price.toFixed(2)}`)
+        await expect(thelist).toHaveText(`${filteredProducts[0].name} - $${filteredProducts[0].price.toFixed(2)}`)
         await expect(thelist).toHaveCount(1);
 
+    })
+    //Test 4 - Unchecking a checkbox
+    test('Should uncheck and check as needed', async ({page}) => {
+        await page.goto('/');
+        const gamingCheckbox = page.getByLabel('Gaming');
+        const wirelessCheckbox = page.getByLabel("Wireless");
+        await gamingCheckbox.check();
+        await wirelessCheckbox.check();
+        await gamingCheckbox.uncheck();
+        await expect(gamingCheckbox).not.toBeChecked();
+        await expect(wirelessCheckbox).toBeChecked();
+        const thelist = page.locator('#product-list').getByRole('listitem');
+        const filteredProducts = products.filter(product => product.wireless);
+        for (let i = 0; i < filteredProducts.length; i++) {
+            await expect(thelist.nth(i)).toHaveText(`${filteredProducts[i].name} - $${filteredProducts[i].price.toFixed(2)}`);
+        }
+    })
+    //Test 5 - Radio button sorting
+    test('Should arrange by increment order of price', async({page}) => {
+        await page.goto('/');
+        const radioButton = page.getByRole('radio', {name: 'Price: Low to High'});
+        const defaultRadio = page.getByRole('radio', {name: 'Default'});
+        await radioButton.check();
+        await expect(radioButton).toBeChecked();
+        await expect(defaultRadio).not.toBeChecked();
+        const orderedProduct = [...products].sort((a,b) => a.price - b.price);
+        const thelist = page.locator('#product-list').getByRole('listitem');
+        for(let i = 0; i < orderedProduct.length; i += 1){
+            await expect(thelist.nth(i)).toHaveText(`${orderedProduct[i].name} - $${orderedProduct[i].price.toFixed(2)}`)
+        }
     })
 })
