@@ -187,3 +187,16 @@ Dialog	Purpose	Playwright action
 alert	Displays a message	dialog.accept()
 confirm	Asks the user to confirm	dialog.accept() or dialog.dismiss()
 prompt	Requests text input	dialog.accept('Your text')
+
+
+test('should display an alert', async ({ page }) => {
+    await page.goto('/');
+
+    page.on('dialog', async (dialog) => {
+        expect(dialog.type()).toBe('alert');
+        expect(dialog.message()).toBe('Hello!');
+        await dialog.accept();
+    });
+
+    await page.getByRole('button', { name: 'Show Alert' }).click();
+});
