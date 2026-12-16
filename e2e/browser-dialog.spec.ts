@@ -38,4 +38,13 @@ test.describe('testing browser-dialog', () => {
             await expect(page.getByRole('status')).toHaveText('Hello, Alex!')
         })
     })
+    test('Test cancel prompt dialog', async({page}) => {
+        await page.goto('/');
+        const confirmButton = page.getByRole('button',{name: 'Show Prompt'});
+        await confirmButton.click();
+        page.on('dialog', async(dialog) => {
+            await dialog.dismiss();
+            await expect(page.getByRole('status')).toHaveText('No name was provided.')
+        })
+    })
 })
