@@ -20,4 +20,22 @@ test.describe('testing browser-dialog', () => {
             await expect(page.getByRole('status')).toHaveText('You confirmed the action.')
         })
     })
+    test('Test dimissing dialog', async({page}) => {
+        await page.goto('/');
+        const confirmButton = page.getByRole('button',{name: 'Show Confirm'});
+        await confirmButton.click();
+        page.on('dialog', async(dialog) => {
+            await dialog.dismiss();
+            await expect(page.getByRole('status')).toHaveText('You cancelled the action.')
+        })
+    })
+    test('Test enter prompt dialog', async({page}) => {
+        await page.goto('/');
+        const confirmButton = page.getByRole('button',{name: 'Show Prompt'});
+        await confirmButton.click();
+        page.on('dialog', async(dialog) => {
+            await dialog.accept('Alex');
+            await expect(page.getByRole('status')).toHaveText('Hello, Alex!')
+        })
+    })
 })
