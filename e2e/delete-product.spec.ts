@@ -49,6 +49,8 @@ test.describe('Delete Product Test', () => {
          const modal = page.getByRole('dialog', {
             name: "Confirm Deletion"
         });
+        const deleteProdButton =  page.getByRole('button', {name: "Delete Product"});
+        await deleteProdButton.click();
         await expect(modal).toHaveAttribute("aria-modal", "true");
        
     })
