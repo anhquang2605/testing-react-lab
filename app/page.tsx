@@ -1,9 +1,10 @@
 'use client';
 //import BrowserDialogs from '@/src/components/BrowserDialog';
-import DeleteProduct from '@/src/components/DeleteProduct';
+//import DeleteProduct from '@/src/components/DeleteProduct';
+import ProductForm from '@/src/components/ProductForm';
 export default function Home() {
   return (
-    <DeleteProduct/>
+    <ProductForm/>
 /*      <main>
       <h1>Welcome to Pet Store</h1>
 
