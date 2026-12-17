@@ -25,6 +25,16 @@ test.describe('Product form test', () => {
         const theStatusBox = page.getByRole('status');
         await expect(theStatusBox).toBeVisible();
         await expect(theStatusBox).toHaveText('Product "Gaming Mouse" added successfully.');
+        //verify input is cleared
+        await expect(inputName).toBeEmpty();
+    })
+    test('Enter empty spaces', async({page})=> {
+         await page.goto('/');
+        const inputName = page.getByLabel('Product Name');
+        await inputName.fill("             ");
+        const addProdBtn = page.getByRole('button', {name:'Add Product'});
+        await addProdBtn.click();
+          await expect(page.getByText('Product name is required.')).toBeVisible();
     })
 })
 
