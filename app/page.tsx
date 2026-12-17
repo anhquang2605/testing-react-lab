@@ -1,9 +1,9 @@
 'use client';
-import BrowserDialogs from '@/src/components/BrowserDialog';
-
+//import BrowserDialogs from '@/src/components/BrowserDialog';
+import DeleteProduct from '@/src/components/DeleteProduct';
 export default function Home() {
   return (
-    <BrowserDialogs/>
+    <DeleteProduct/>
 /*      <main>
       <h1>Welcome to Pet Store</h1>
 
