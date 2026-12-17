@@ -8,15 +8,23 @@ test.describe('Product form test', () => {
         const theStatusBox = page.getByRole('status');
         await expect(theStatusBox).not.toBeVisible();
     })
-    test('Empty product name sent', async({page}) => {
+    test('Empty product name send', async({page}) => {
         await page.goto('/');
         const inputName = page.getByLabel('Product Name');
         await expect(inputName).toBeEmpty();
         const addProdBtn = page.getByRole('button', {name:'Add Product'});
         await addProdBtn.click();
-        const theStatusBox = page.getByRole('alert');
+       await expect(page.getByText('Product name is required.')).toBeVisible();
+    })    
+    test('Enter product name send', async({page}) => {
+        await page.goto('/');
+        const inputName = page.getByLabel('Product Name');
+        await inputName.fill("Gaming Mouse");
+        const addProdBtn = page.getByRole('button', {name:'Add Product'});
+        await addProdBtn.click();
+        const theStatusBox = page.getByRole('status');
         await expect(theStatusBox).toBeVisible();
-        await expect(theStatusBox).toHaveText('Product name is required.');
+        await expect(theStatusBox).toHaveText('Product "Gaming Mouse" added successfully.');
     })
 })
 
