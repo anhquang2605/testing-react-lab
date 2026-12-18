@@ -27,6 +27,13 @@ test.describe("Product catergory and filtering and search test", () => {
         const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
         await expect(theList).toHaveCount(1);
     })
+    test('search using lower case "mouse"', async({page}) => {
+        await page.goto('/dashboard');
+        const searchInput = page.getByLabel(/search products/i);
+        await searchInput.fill('Gaming Mouse');
+        const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
+        await expect(theList).toHaveText(/gaming mouse/);
+    })
 })
 /* 
 test('', async({page}) => {
