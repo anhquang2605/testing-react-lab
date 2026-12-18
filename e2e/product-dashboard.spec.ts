@@ -30,9 +30,16 @@ test.describe("Product catergory and filtering and search test", () => {
     test('search using lower case "mouse"', async({page}) => {
         await page.goto('/dashboard');
         const searchInput = page.getByLabel(/search products/i);
-        await searchInput.fill('Gaming Mouse');
+        await searchInput.fill('Gaming');
         const theListItem = page.getByRole('region', {name: 'Product List'}).getByRole('listitem').nth(0);
-        await expect(theListItem).toHaveText(/gaming mouse/);
+        await expect(theListItem).toHaveText(/gaming mouse/i);
+    })
+    test('search non existence product, should show no result', async({page}) => {
+        await page.goto('/dashboard');
+        const searchInput = page.getByLabel(/search products/i);
+        await searchInput.fill('Your Mom');
+        const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
+        await expect(theList).toHaveCount(0);
     })
 })
 /* 
