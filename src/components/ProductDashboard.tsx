@@ -81,7 +81,7 @@ export default function ProductDashboard() {
             </div>
 
             <p>Total Products: {products.length}</p>
-
+            <p>Showing {filteredProducts.length} products</p>
             <section aria-label="Product List">
                 <h2>Products</h2>
 

@@ -19,6 +19,15 @@ test.describe('Product Dashboard test', ()=>{
          await expect(theListItem).toHaveText('Gaming MouseCategory: AccessoriesPrice: $29.99Stock: 15');
     })
 })
+test.describe("Product catergory and filtering and search test", () => {
+    test('search for gaming mouse', async({page})=>{
+        await page.goto('/dashboard');
+        const searchInput = page.getByLabel(/search products/i);
+        await searchInput.fill('Gaming Mouse');
+        const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
+        await expect(theList).toHaveCount(1);
+    })
+})
 /* 
 test('', async({page}) => {
         
