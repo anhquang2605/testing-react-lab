@@ -41,6 +41,13 @@ test.describe("Product catergory and filtering and search test", () => {
         const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
         await expect(theList).toHaveCount(0);
     })
+    test("Select Eletronics, should get all electronics products", async({page}) => {
+        await page.goto('/dashboard');
+        const selector = page.getByLabel(/filter by category/i);
+        await selector.selectOption('Electronics');
+        const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
+        await expect(theList).toHaveCount(3);
+    })
 })
 /* 
 test('', async({page}) => {
