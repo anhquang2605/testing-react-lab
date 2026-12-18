@@ -44,7 +44,8 @@ const initialProducts: Product[] = [
 
 export default function ProductDashboard() {
     const [products, setProducts] = useState(initialProducts);
-
+    const [searchTerm, setSearchTerm] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState('all');
     return (
         <main>
             <h1>Product Management Dashboard</h1>
