@@ -5,7 +5,21 @@ test.describe('Product Dashboard test', ()=>{
     test('Initial stage', async({page}) => {
         await page.goto('/dashboard');
         const heading = page.getByRole('heading', {name: "Product Management Dashboard"});
-        expect (heading).toBeVisible();
+        await expect (heading).toBeVisible();
+    })
+    test('Should have 4 product initially', async({page}) => {
+         await page.goto('/dashboard');
+         await expect(page.getByText('Total Products: 4')).toBeVisible();
+         const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
+         await expect(theList).toHaveCount(4);
+    })
+    test('Gaming item should be in the cart', async({page})=>{
+         await page.goto('/dashboard');
+         const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
+         await expect(theList).toHaveText('Gaming Mouse');
+         await expect(theList).toHaveText('Accessories');
+         await expect(theList).toHaveText('$29.99');
+         await expect(theList).toHaveText('stock 15');
     })
 })
 /* 
