@@ -57,6 +57,28 @@ export default function ProductDashboard() {
     return (
         <main>
             <h1>Product Management Dashboard</h1>
+            {/* Filter product by category */}
+            <div>
+                <label htmlFor="search">Search Products:</label>
+                <input
+                    id="search"
+                    type="text"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    placeholder="Search by product name..."
+                />
+
+                <label htmlFor="category">Filter by Category:</label>
+                <select
+                    id="category"
+                    value={selectedCategory}
+                    onChange={(e) => setSelectedCategory(e.target.value)}
+                >
+                    <option value="all">All Categories</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Electronics">Electronics</option>
+                </select>
+            </div>
 
             <p>Total Products: {products.length}</p>
 
@@ -64,7 +86,7 @@ export default function ProductDashboard() {
                 <h2>Products</h2>
 
                 <ul>
-                    {products.map((product) => (
+                    {filteredProducts.map((product) => (
                         <li key={product.id}>
                             <h3>{product.name}</h3>
                             <p>Category: {product.category}</p>
