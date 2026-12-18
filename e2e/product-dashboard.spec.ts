@@ -48,7 +48,7 @@ test.describe("Product catergory and filtering and search test", () => {
         const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
         await expect(theList).toHaveCount(2);
     })
-    test("Select Eletronics, should get all electronics products", async({page}) => {
+    test("Select Accessories and search term 'Mouse', should get all electronics products", async({page}) => {
         await page.goto('/dashboard');
         const searchInput = page.getByLabel(/search products/i);
         await searchInput.fill('Mouse');
