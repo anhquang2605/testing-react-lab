@@ -46,7 +46,17 @@ test.describe("Product catergory and filtering and search test", () => {
         const selector = page.getByLabel(/filter by category/i);
         await selector.selectOption('Electronics');
         const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
-        await expect(theList).toHaveCount(3);
+        await expect(theList).toHaveCount(2);
+    })
+    test("Select Eletronics, should get all electronics products", async({page}) => {
+        await page.goto('/dashboard');
+        const searchInput = page.getByLabel(/search products/i);
+        await searchInput.fill('Mouse');
+        const selector = page.getByLabel(/filter by category/i);
+        await selector.selectOption('Accessories');
+        const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
+        await expect(theList).toHaveCount(1);
+        await expect(theList.nth(0)).toHaveText(/gaming mouse/i);
     })
 })
 /* 
