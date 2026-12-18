@@ -15,11 +15,11 @@ test.describe('Product Dashboard test', ()=>{
     })
     test('Gaming item should be in the cart', async({page})=>{
          await page.goto('/dashboard');
-         const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
-         await expect(theList).toHaveText('Gaming Mouse');
-         await expect(theList).toHaveText('Accessories');
-         await expect(theList).toHaveText('$29.99');
-         await expect(theList).toHaveText('stock 15');
+         const theListItem = page.getByRole('region', {name: 'Product List'}).getByRole('listitem').nth(1);
+         await expect(theListItem).toHaveText('Gaming Mouse');
+         await expect(theListItem).toHaveText('Accessories');
+         await expect(theListItem).toHaveText('$29.99');
+         await expect(theListItem).toHaveText('stock 15');
     })
 })
 /* 
