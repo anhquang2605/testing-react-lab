@@ -37,9 +37,3 @@ test.describe('Product form test', () => {
           await expect(page.getByText('Product name is required.')).toBeVisible();
     })
 })
-
-/* 
-test('Initial', async({page}) => {
-    
-})
-*/
