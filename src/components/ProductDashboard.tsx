@@ -46,6 +46,12 @@ export default function ProductDashboard() {
     const [products, setProducts] = useState(initialProducts);
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('all');
+    const [newProduct, setNewProduct] = useState({
+        name: '',
+        category: 'Accessories',
+        price: '',
+        stock: '',
+    });
     const filteredProducts = products.filter((product) => {
         const matchesSearch = product.name
                           .toLowerCase()
@@ -57,6 +63,79 @@ export default function ProductDashboard() {
     return (
         <main>
             <h1>Product Management Dashboard</h1>
+            <form
+                onSubmit={(e) => {
+                    e.preventDefault();
+
+                    if (!newProduct.name.trim()) return;
+
+                    const product = {
+                        id: Date.now(),
+                        name: newProduct.name.trim(),
+                        category: newProduct.category,
+                        price: Number(newProduct.price),
+                        stock: Number(newProduct.stock),
+                    };
+
+                    setProducts((prev) => [...prev, product]);
+
+                    setNewProduct({
+                        name: '',
+                        category: 'Accessories',
+                        price: '',
+                        stock: '',
+                    });
+                }}
+            >
+                <h2>Add New Product</h2>
+
+                <label htmlFor="product-name">Product Name:</label>
+                <input
+                    id="product-name"
+                    value={newProduct.name}
+                    onChange={(e) =>
+                        setNewProduct({ ...newProduct, name: e.target.value })
+                    }
+                />
+
+                <label htmlFor="product-category">Category:</label>
+                <select
+                    id="product-category"
+                    value={newProduct.category}
+                    onChange={(e) =>
+                        setNewProduct({ ...newProduct, category: e.target.value })
+                    }
+                >
+                    <option value="Accessories">Accessories</option>
+                    <option value="Electronics">Electronics</option>
+                </select>
+
+                <label htmlFor="product-price">Price:</label>
+                <input
+                    id="product-price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={newProduct.price}
+                    onChange={(e) =>
+                        setNewProduct({ ...newProduct, price: e.target.value })
+                    }
+                />
+
+                <label htmlFor="product-stock">Stock:</label>
+                <input
+                    id="product-stock"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={newProduct.stock}
+                    onChange={(e) =>
+                        setNewProduct({ ...newProduct, stock: e.target.value })
+                    }
+                />
+
+                <button type="submit">Add Product</button>
+            </form>
             {/* Filter product by category */}
             <div>
                 <label htmlFor="search">Search Products:</label>
