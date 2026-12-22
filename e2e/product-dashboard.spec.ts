@@ -58,3 +58,14 @@ test.describe("Product catergory and filtering and search test", () => {
         await expect(theList.nth(0)).toHaveText(/gaming mouse/i);
     })
 })
+test.describe('Add Product Form', () => {
+    //Excercise
+    test('add product flow', async({page}) => {
+        page.goto('/dashboard');
+        const productNameInput = page.getByLabel(/product name:/i);
+        const productCategoryInput = page.getByLabel(/catergory:/i);
+        const stockInput = page.getByLabel(/stock:/i);
+        const priceInput = page.getByLabel(/price:/i);
+        const addButton = page.getByRole('button',{name:/add product/i});
+    })
+});
