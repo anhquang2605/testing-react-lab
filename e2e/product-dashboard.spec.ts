@@ -74,5 +74,9 @@ test.describe('Add Product Form', () => {
         await productCategoryInput.selectOption('Electronics');
         await addButton.click();
         await searchField.fill("Webcam");
+        const theList = page.getByRole('region', {name: /product list/i}).getByRole('listitem');
+        const theItem = theList.nth(0);
+        await expect(theList).toHaveCount(1);
+        await expect(theItem).toHaveText(/Webcam/i);
     })
 });
