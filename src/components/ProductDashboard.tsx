@@ -46,6 +46,8 @@ export default function ProductDashboard() {
     const [products, setProducts] = useState(initialProducts);
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('all');
+    const [formError, setFormError] = useState('');
+    const [formSuccess, setFormSuccess] = useState('');
     const [newProduct, setNewProduct] = useState({
         name: '',
         category: 'Accessories',
@@ -60,32 +62,54 @@ export default function ProductDashboard() {
                                 product.category === selectedCategory;
         return matchesSearch && matchesCategory;
     });
+    const handleSubmit = (e: React.SubmitEvent) => {
+        e.preventDefault();
+        setFormError('');
+        setFormSuccess('');
+
+        if (!newProduct.name.trim()) {
+            setFormError('Product name is required.');
+            return;
+        }
+
+        if (newProduct.price === '' || Number(newProduct.price) < 0) {
+            setFormError('Please enter a valid price.');
+            return;
+        }
+
+        if (
+            newProduct.stock === '' ||
+            !Number.isInteger(Number(newProduct.stock)) ||
+            Number(newProduct.stock) < 0
+        ) {
+            setFormError('Please enter a valid stock quantity.');
+            return;
+        }
+
+        const product = {
+            id: Date.now(),
+            name: newProduct.name.trim(),
+            category: newProduct.category,
+            price: Number(newProduct.price),
+            stock: Number(newProduct.stock),
+        };
+
+        setProducts((prev) => [...prev, product]);
+
+        setFormSuccess(`${product.name} was added successfully.`);
+
+        setNewProduct({
+            name: '',
+            category: 'Accessories',
+            price: '',
+            stock: '',
+        });
+    }
     return (
         <main>
             <h1>Product Management Dashboard</h1>
             <form
-                onSubmit={(e) => {
-                    e.preventDefault();
-
-                    if (!newProduct.name.trim()) return;
-
-                    const product = {
-                        id: Date.now(),
-                        name: newProduct.name.trim(),
-                        category: newProduct.category,
-                        price: Number(newProduct.price),
-                        stock: Number(newProduct.stock),
-                    };
-
-                    setProducts((prev) => [...prev, product]);
-
-                    setNewProduct({
-                        name: '',
-                        category: 'Accessories',
-                        price: '',
-                        stock: '',
-                    });
-                }}
+                onSubmit={handleSubmit}
             >
                 <h2>Add New Product</h2>
 
