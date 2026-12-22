@@ -159,6 +159,13 @@ export default function ProductDashboard() {
                 />
 
                 <button type="submit">Add Product</button>
+                {formError && (
+                    <p role="alert">{formError}</p>
+                )}
+
+                {formSuccess && (
+                    <p role="status">{formSuccess}</p>
+                )}
             </form>
             {/* Filter product by category */}
             <div>
