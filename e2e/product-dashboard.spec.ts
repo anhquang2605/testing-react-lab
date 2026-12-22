@@ -63,7 +63,7 @@ test.describe('Add Product Form', () => {
     test('add product flow', async({page}) => {
         page.goto('/dashboard');
         const productNameInput = page.getByLabel(/product name:/i);
-        const productCategoryInput = page.getByLabel(/catergory:/i);
+        const productCategoryInput = page.getByLabel('Category:');
         const stockInput = page.getByLabel(/stock:/i);
         const priceInput = page.getByLabel(/price:/i);
         const addButton = page.getByRole('button',{name:/add product/i});
