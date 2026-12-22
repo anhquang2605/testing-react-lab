@@ -67,5 +67,12 @@ test.describe('Add Product Form', () => {
         const stockInput = page.getByLabel(/stock:/i);
         const priceInput = page.getByLabel(/price:/i);
         const addButton = page.getByRole('button',{name:/add product/i});
+        const searchField = page.getByLabel(/search products:/i);
+        await productNameInput.fill('Wireless Webcam');
+        await stockInput.fill('10');
+        await priceInput.fill('39.99');
+        await productCategoryInput.selectOption('Electronics');
+        await addButton.click();
+        await searchField.fill("Webcam");
     })
 });
