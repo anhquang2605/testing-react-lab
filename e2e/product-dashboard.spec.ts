@@ -100,6 +100,15 @@ test.describe('Edit Product', () => {
         const theEditButton = item.getByRole("button",{name:"Edit"});
         await expect(theEditButton).toBeVisible();
     })
+    test('Test 3 — Successfully update a product', async({page})=>{
+        await page.goto('/dashboard');
+        const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
+        const item = searchForItem('Gaming Mouse', theList);
+        const theEditButton = item.getByRole("button",{name:"Edit"});
+        await expect(theEditButton).toBeVisible();
+        await theEditButton.click();
+        const theNameField = '';
+    })
 });
 const searchForItem = (name:string, listItem: Locator) => {
    return listItem.filter({hasText: name})
