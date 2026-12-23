@@ -87,7 +87,7 @@ test.describe('Edit Product', () => {
         const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
         const count = await theList.count();
         await expect(theList).toHaveCount(4);
-        for(let i = 0; i <= count; i+=1 ){
+        for(let i = 0; i < count; i+=1 ){
             const theItem = theList.nth(i);
             const theButton = theItem.getByRole('button', {name:'Edit'})
             await expect(theButton).toBeVisible();
