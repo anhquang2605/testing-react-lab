@@ -228,6 +228,99 @@ export default function ProductDashboard() {
                     ))}
                 </ul>
             </section>
+            {editingProductId !== null && (
+            <form
+                onSubmit={(e) => {
+                    e.preventDefault();
+
+                    if (!editProduct.name.trim()) return;
+
+                    setProducts((prev) =>
+                        prev.map((product) =>
+                            product.id === editingProductId
+                                ? {
+                                    ...product,
+                                    name: editProduct.name.trim(),
+                                    category: editProduct.category,
+                                    price: Number(editProduct.price),
+                                    stock: Number(editProduct.stock),
+                                }
+                                : product
+                        )
+                    );
+
+                    setEditingProductId(null);
+                }}
+            >
+                <h2>Edit Product</h2>
+
+                <label htmlFor="edit-name">Product Name:</label>
+                <input
+                    id="edit-name"
+                    value={editProduct.name}
+                    onChange={(e) =>
+                        setEditProduct({
+                            ...editProduct,
+                            name: e.target.value,
+                        })
+                    }
+                />
+
+                <label htmlFor="edit-category">Category:</label>
+                <select
+                    id="edit-category"
+                    value={editProduct.category}
+                    onChange={(e) =>
+                        setEditProduct({
+                            ...editProduct,
+                            category: e.target.value,
+                        })
+                    }
+                >
+                    <option value="Accessories">Accessories</option>
+                    <option value="Electronics">Electronics</option>
+                </select>
+
+                <label htmlFor="edit-price">Price:</label>
+                <input
+                    id="edit-price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={editProduct.price}
+                    onChange={(e) =>
+                        setEditProduct({
+                            ...editProduct,
+                            price: e.target.value,
+                        })
+                    }
+                />
+
+                <label htmlFor="edit-stock">Stock:</label>
+                <input
+                    id="edit-stock"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={editProduct.stock}
+                    onChange={(e) =>
+                        setEditProduct({
+                            ...editProduct,
+                            stock: e.target.value,
+                        })
+                    }
+                />
+
+                <button type="submit">Save Changes</button>
+
+                <button
+                    type="button"
+                    onClick={() => setEditingProductId(null)}
+                >
+                    Cancel
+                </button>
+            </form>
+        )}
         </main>
     );
 }
