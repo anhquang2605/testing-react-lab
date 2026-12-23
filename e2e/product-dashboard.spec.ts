@@ -1,4 +1,4 @@
-import {test, expect} from '@playwright/test';
+import {test, expect, Locator} from '@playwright/test';
 
 test.describe('Product Dashboard test', ()=>{
     test('Initial stage', async({page}) => {
@@ -93,4 +93,14 @@ test.describe('Edit Product', () => {
             await expect(theButton).toBeVisible();
         }
     })
+    test('Test 2 — Edit form initial values', async({page})=>{
+        await page.goto('/dashboard');
+        const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
+        const item = searchForItem('Gaming Mouse', theList);
+        const theEditButton = item.getByRole("button",{name:"Edit"});
+        await expect(theEditButton).toBeVisible();
+    })
 });
+const searchForItem = (name:string, listItem: Locator) => {
+   return listItem.filter({hasText: name})
+}
