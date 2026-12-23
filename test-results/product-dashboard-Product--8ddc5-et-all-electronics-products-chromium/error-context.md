@@ -6,25 +6,31 @@
 
 # Test info
 
-- Name: product-dashboard.spec.ts >> Add Product Form >> add product flow
-- Location: e2e\product-dashboard.spec.ts:63:5
+- Name: product-dashboard.spec.ts >> Product catergory and filtering and search test >> Select Eletronics, should get all electronics products
+- Location: e2e\product-dashboard.spec.ts:43:5
 
 # Error details
 
 ```
-Error: locator.selectOption: Error: strict mode violation: getByLabel(/category:/i) resolved to 2 elements:
-    1) <select id="product-category">…</select> aka getByLabel('Category:', { exact: true })
-    2) <select id="category">…</select> aka getByLabel('Filter by Category:')
+Error: expect(locator).toHaveCount(expected) failed
+
+Locator:  getByRole('region', { name: 'Product List' }).getByRole('listitem')
+Expected: 2
+Received: 0
+Timeout:  5000ms
 
 Call log:
-  - waiting for getByLabel(/category:/i)
+  - Expect "toHaveCount" getByRole('region', { name: 'Product List' }).getByRole('listitem') with timeout 5000ms
+  - waiting for getByRole('region', { name: 'Product List' }).getByRole('listitem')
+    14 × locator resolved to 0 elements
+       - unexpected value "0"
 
 ```
 
 # Page snapshot
 
 ```yaml
-- generic [ref=e1]:
+- generic [active] [ref=e1]:
   - main [ref=e2]:
     - heading "Product Management Dashboard" [level=1] [ref=e3]
     - generic [ref=e4]:
@@ -36,7 +42,7 @@ Call log:
         - option "Accessories" [selected]
         - option "Electronics"
       - text: "Price:"
-      - spinbutton "Price:" [active] [ref=e8]: "39.99"
+      - spinbutton "Price:" [ref=e8]
       - text: "Stock:"
       - spinbutton "Stock:" [ref=e9]
       - button "Add Product" [ref=e10]
@@ -46,36 +52,16 @@ Call log:
         - /placeholder: Search by product name...
       - text: "Filter by Category:"
       - combobox "Filter by Category:" [ref=e13]:
-        - option "All Categories" [selected]
+        - option "All Categories"
         - option "Accessories"
-        - option "Electronics"
+        - option "Electronics" [selected]
     - paragraph [ref=e14]: "Total Products: 4"
-    - paragraph [ref=e15]: Showing 4 products
+    - paragraph [ref=e15]: Showing 0 products
     - region "Product List" [ref=e16]:
       - heading "Products" [level=2] [ref=e17]
-      - list [ref=e18]:
-        - listitem [ref=e19]:
-          - heading "Gaming Mouse" [level=3] [ref=e20]
-          - paragraph [ref=e21]: "Category: Accessories"
-          - paragraph [ref=e22]: "Price: $29.99"
-          - paragraph [ref=e23]: "Stock: 15"
-        - listitem [ref=e24]:
-          - heading "Mechanical Keyboard" [level=3] [ref=e25]
-          - paragraph [ref=e26]: "Category: Accessories"
-          - paragraph [ref=e27]: "Price: $79.99"
-          - paragraph [ref=e28]: "Stock: 8"
-        - listitem [ref=e29]:
-          - heading "Gaming Headset" [level=3] [ref=e30]
-          - paragraph [ref=e31]: "Category: Electronics"
-          - paragraph [ref=e32]: "Price: $59.99"
-          - paragraph [ref=e33]: "Stock: 12"
-        - listitem [ref=e34]:
-          - heading "USB Microphone" [level=3] [ref=e35]
-          - paragraph [ref=e36]: "Category: Electronics"
-          - paragraph [ref=e37]: "Price: $49.99"
-          - paragraph [ref=e38]: "Stock: 5"
-  - button "Open Next.js Dev Tools" [ref=e44] [cursor=pointer]
-  - alert [ref=e48]
+      - list
+  - button "Open Next.js Dev Tools" [ref=e23] [cursor=pointer]
+  - alert [ref=e27]
 ```
 
 # Test source
@@ -128,7 +114,8 @@ Call log:
   45 |         const selector = page.getByLabel(/filter by category/i);
   46 |         await selector.selectOption('Electronics');
   47 |         const theList = page.getByRole('region', {name: 'Product List'}).getByRole('listitem');
-  48 |         await expect(theList).toHaveCount(2);
+> 48 |         await expect(theList).toHaveCount(2);
+     |                               ^ Error: expect(locator).toHaveCount(expected) failed
   49 |     })
   50 |     test("Select Accessories and search term 'Mouse', should get all electronics products", async({page}) => {
   51 |         await page.goto('/dashboard');
@@ -144,24 +131,24 @@ Call log:
   61 | test.describe('Add Product Form', () => {
   62 |     //Excercise
   63 |     test('add product flow', async({page}) => {
-  64 |         page.goto('/dashboard');
-  65 |         const productNameInput = page.getByLabel(/product name:/i);
-  66 |         const productCategoryInput = page.getByLabel(/category:/i);
-  67 |         const stockInput = page.getByLabel(/stock:/i);
-  68 |         const priceInput = page.getByLabel(/price:/i);
-  69 |         const addButton = page.getByRole('button',{name:/add product/i});
+  64 |         await page.goto('/dashboard');
+  65 |         const productNameInput = page.getByLabel('Product Name:');
+  66 |         const productCategoryInput = page.getByLabel('Category:', {exact: true});
+  67 |         const stockInput = page.getByLabel("Stock:");
+  68 |         const priceInput = page.getByLabel("Price:");
+  69 |         const addButton = page.getByRole('button',{name:"Add product"});
   70 |         const searchField = page.getByLabel(/search products:/i);
   71 |         await productNameInput.fill('Wireless Webcam');
   72 |         await stockInput.fill('10');
   73 |         await priceInput.fill('39.99');
-> 74 |         await productCategoryInput.selectOption('Electronics');
-     |                                    ^ Error: locator.selectOption: Error: strict mode violation: getByLabel(/category:/i) resolved to 2 elements:
+  74 |         await productCategoryInput.selectOption('Electronics')
   75 |         await addButton.click();
-  76 |         await searchField.fill("Webcam");
-  77 |         const theList = page.getByRole('region', {name: /product list/i}).getByRole('listitem');
-  78 |         const theItem = theList.nth(0);
-  79 |         await expect(theList).toHaveCount(1);
-  80 |         await expect(theItem).toHaveText(/Webcam/i);
-  81 |     })
-  82 | });
+  76 |         await expect(page.locator('#total-product-no')).toHaveText('Total Products: 5');
+  77 |         await searchField.fill("Webcam");
+  78 |         const theList = page.getByRole('region', {name: /product list/i}).getByRole('listitem');
+  79 |         const theItem = theList.nth(0);
+  80 |         await expect(theList).toHaveCount(1);
+  81 |         await expect(theItem).toHaveText(/Webcam/i);
+  82 |     })
+  83 | });
 ```

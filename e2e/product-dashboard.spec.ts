@@ -61,18 +61,19 @@ test.describe("Product catergory and filtering and search test", () => {
 test.describe('Add Product Form', () => {
     //Excercise
     test('add product flow', async({page}) => {
-        page.goto('/dashboard');
-        const productNameInput = page.getByLabel(/product name:/i);
-        const productCategoryInput = page.getByLabel('Category:');
-        const stockInput = page.getByLabel(/stock:/i);
-        const priceInput = page.getByLabel(/price:/i);
-        const addButton = page.getByRole('button',{name:/add product/i});
+        await page.goto('/dashboard');
+        const productNameInput = page.getByLabel('Product Name:');
+        const productCategoryInput = page.getByLabel('Category:', {exact: true});
+        const stockInput = page.getByLabel("Stock:");
+        const priceInput = page.getByLabel("Price:");
+        const addButton = page.getByRole('button',{name:"Add product"});
         const searchField = page.getByLabel(/search products:/i);
         await productNameInput.fill('Wireless Webcam');
         await stockInput.fill('10');
         await priceInput.fill('39.99');
-        await productCategoryInput.selectOption('Electronics');
+        await productCategoryInput.selectOption('Electronics')
         await addButton.click();
+        await expect(page.locator('#total-product-no')).toHaveText('Total Products: 5');
         await searchField.fill("Webcam");
         const theList = page.getByRole('region', {name: /product list/i}).getByRole('listitem');
         const theItem = theList.nth(0);

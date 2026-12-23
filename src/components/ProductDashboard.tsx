@@ -110,6 +110,7 @@ export default function ProductDashboard() {
             <h1>Product Management Dashboard</h1>
             <form
                 onSubmit={handleSubmit}
+                noValidate
             >
                 <h2>Add New Product</h2>
 
@@ -160,7 +161,7 @@ export default function ProductDashboard() {
 
                 <button type="submit">Add Product</button>
                 {formError && (
-                    <p role="alert">{formError}</p>
+                    <p role="alert" id="alert-m">{formError}</p>
                 )}
 
                 {formSuccess && (
@@ -186,11 +187,11 @@ export default function ProductDashboard() {
                 >
                     <option value="all">All Categories</option>
                     <option value="Accessories">Accessories</option>
-                    <option value="Electronics">Electronics</option>
+                    <option value="Electr0onics">Electronics</option>
                 </select>
             </div>
 
-            <p>Total Products: {products.length}</p>
+            <p id="total-product-no">Total Products: {products.length}</p>
             <p>Showing {filteredProducts.length} products</p>
             <section aria-label="Product List">
                 <h2>Products</h2>
