@@ -54,6 +54,14 @@ export default function ProductDashboard() {
         price: '',
         stock: '',
     });
+    const [editingProductId, setEditingProductId] = useState<number | null>(null);
+    const [editProduct, setEditProduct] = useState({
+        name: '',
+        category: 'Accessories',
+        price: '',
+        stock: '',
+    });
+
     const filteredProducts = products.filter((product) => {
         const matchesSearch = product.name
                           .toLowerCase()
@@ -62,6 +70,16 @@ export default function ProductDashboard() {
                                 product.category === selectedCategory;
         return matchesSearch && matchesCategory;
     });
+    const handleEditProduct = (product:Product) => {
+        setEditingProductId(product.id);
+
+        setEditProduct({
+            name: product.name,
+            category: product.category,
+            price: String(product.price),
+            stock: String(product.stock),
+        });
+    }
     const handleSubmit = (e: React.SubmitEvent) => {
         e.preventDefault();
         setFormError('');
@@ -203,6 +221,9 @@ export default function ProductDashboard() {
                             <p>Category: {product.category}</p>
                             <p>Price: ${product.price.toFixed(2)}</p>
                             <p>Stock: {product.stock}</p>
+                            <button onClick={()=>{
+                                handleEditProduct(product)
+                            }}>Edit</button>
                         </li>
                     ))}
                 </ul>
