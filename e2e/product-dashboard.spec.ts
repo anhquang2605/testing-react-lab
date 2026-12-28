@@ -114,7 +114,8 @@ test.describe('Edit Product', () => {
         await theNameField.fill("Wireless Gaming Mouse");
         await thePriceField.fill("34.99");
         await saveBtn.click();
-        
+        const theListContainer = page.getByRole('region', {name: /product list/i});
+        await expect(theListContainer).toHaveText(/Wireless Gaming Mouse/);
     })
 });
 const searchForItem = (name:string, listItem: Locator) => {
