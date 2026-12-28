@@ -22,7 +22,7 @@ Timeout:  5000ms
 Call log:
   - Expect "toHaveCount" getByRole('region', { name: 'Product List' }).getByRole('listitem') with timeout 5000ms
   - waiting for getByRole('region', { name: 'Product List' }).getByRole('listitem')
-    14 × locator resolved to 0 elements
+    13 × locator resolved to 0 elements
        - unexpected value "0"
 
 ```
@@ -169,51 +169,51 @@ Call log:
   99  |         const item = searchForItem('Gaming Mouse', theList);
   100 |         const theEditButton = item.getByRole("button",{name:"Edit"});
   101 |         await expect(theEditButton).toBeVisible();
-  102 |     })
-  103 |     test('Test 3 — Successfully update a product', async({page})=>{
-  104 |         await page.goto('/dashboard');
-  105 |         const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
-  106 |         const item = searchForItem('Gaming Mouse', theList);
-  107 |         const theEditButton = item.getByRole("button",{name:"Edit"});
-  108 |         await expect(theEditButton).toBeVisible();
-  109 |         await theEditButton.click();
-  110 |         const form = page.locator('#edit-product-form');
-  111 |         const theNameField = form.getByLabel('Product Name:');
-  112 |         const thePriceField = form.getByLabel('Price:');
-  113 |         const saveBtn = form.getByRole('button', {name:'Save Changes'});
-  114 |         await theNameField.fill("Wireless Gaming Mouse");
-  115 |         await thePriceField.fill("34.99");
-  116 |         await saveBtn.click();
-  117 |         const theListContainer = page.getByRole('region', {name: /product list/i});
-  118 |         const items = theListContainer.getByRole('listitem');
-  119 |         const theItem = items.first();
-  120 |         await expect(theItem).toHaveText(/Wireless Gaming MouseCategory: AccessoriesPrice: \$34.99Stock: 15/);
-  121 |         await expect(theItem).not.toHaveText(/Gaming MouseCategory: AccessoriesPrice: \$29.99Stock: 15/)
-  122 |     });
-  123 |     test('Test 4 — Cancelling update a product', async({page})=>{
-  124 |         await page.goto('/dashboard');
-  125 |         const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
-  126 |         const item = searchForItem('Gaming Mouse', theList);
-  127 |         const theEditButton = item.getByRole("button",{name:"Edit"});
-  128 |         await expect(theEditButton).toBeVisible();
-  129 |         await theEditButton.click();
-  130 |         const form = page.locator('#edit-product-form');
-  131 |         const theNameField = form.getByLabel('Product Name:');
-  132 |         const cancelBtn = form.getByRole('button', {name:'Cancel'});
-  133 |         await theNameField.fill("Temporary Product");
-  134 |         await cancelBtn.click();
-  135 |         const theListContainer = page.getByRole('region', {name: /product list/i});
-  136 |         const items = theListContainer.getByRole('listitem');
-  137 |         const theItem = items.first();
-  138 |         await expect(form).not.toBeVisible();
-  139 |         await expect(theItem).toHaveText(/Gaming MouseCategory: AccessoriesPrice: \$29.99Stock: 15/)
-  140 |     })
-  141 |     test('Test 5 — Successfully update a product', async({page})=>{
-  142 |         await page.goto('/dashboard');
-  143 |         const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
-  144 |         const item = searchForItem('Gaming Mouse', theList);
-  145 |         const theEditButton = item.getByRole("button",{name:"Edit"});
-  146 |         await expect(theEditButton).toBeVisible();
-  147 |         await theEditButton.click();
-  148 |         const form = page.locator('#edit-product-form');
+  102 |         await theEditButton.click();
+  103 |         const form = page.locator('#edit-product-form');
+  104 |         const theNameField = form.getByLabel('Product Name:');
+  105 |         const thePriceField = form.getByLabel('Price:');
+  106 |         const theCategoryField = form.getByLabel('Category:')
+  107 |         const theStockField = form.getByLabel("Stock:");
+  108 |         await expect(theNameField).toHaveValue(/Gaming Mouse/);
+  109 |         await expect(thePriceField).toHaveValue(/29.99/);
+  110 |         await expect(theCategoryField).toHaveValue(/Accessories/);
+  111 |         await expect(theStockField).toHaveValue(/15/);
+  112 |         await expect(form).toBeVisible();
+  113 |     })
+  114 |     test('Test 3 — Successfully update a product', async({page})=>{
+  115 |         await page.goto('/dashboard');
+  116 |         const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
+  117 |         const item = searchForItem('Gaming Mouse', theList);
+  118 |         const theEditButton = item.getByRole("button",{name:"Edit"});
+  119 |         await expect(theEditButton).toBeVisible();
+  120 |         await theEditButton.click();
+  121 |         const form = page.locator('#edit-product-form');
+  122 |         const theNameField = form.getByLabel('Product Name:');
+  123 |         const thePriceField = form.getByLabel('Price:');
+  124 |         const saveBtn = form.getByRole('button', {name:'Save Changes'});
+  125 |         await theNameField.fill("Wireless Gaming Mouse");
+  126 |         await thePriceField.fill("34.99");
+  127 |         await saveBtn.click();
+  128 |         const theListContainer = page.getByRole('region', {name: /product list/i});
+  129 |         const items = theListContainer.getByRole('listitem');
+  130 |         const theItem = items.first();
+  131 |         await expect(theItem).toHaveText(/Wireless Gaming MouseCategory: AccessoriesPrice: \$34.99Stock: 15/);
+  132 |         await expect(theItem).not.toHaveText(/Gaming MouseCategory: AccessoriesPrice: \$29.99Stock: 15/)
+  133 |     });
+  134 |     test('Test 4 — Cancelling update a product', async({page})=>{
+  135 |         await page.goto('/dashboard');
+  136 |         const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
+  137 |         const item = searchForItem('Gaming Mouse', theList);
+  138 |         const theEditButton = item.getByRole("button",{name:"Edit"});
+  139 |         await expect(theEditButton).toBeVisible();
+  140 |         await theEditButton.click();
+  141 |         const form = page.locator('#edit-product-form');
+  142 |         const theNameField = form.getByLabel('Product Name:');
+  143 |         const cancelBtn = form.getByRole('button', {name:'Cancel'});
+  144 |         await theNameField.fill("Temporary Product");
+  145 |         await cancelBtn.click();
+  146 |         const theListContainer = page.getByRole('region', {name: /product list/i});
+  147 |         const items = theListContainer.getByRole('listitem');
+  148 |         const theItem = items.first();
 ```

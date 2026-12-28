@@ -141,21 +141,21 @@ Call log:
   99  |         const item = searchForItem('Gaming Mouse', theList);
   100 |         const theEditButton = item.getByRole("button",{name:"Edit"});
   101 |         await expect(theEditButton).toBeVisible();
-  102 |     })
-  103 |     test('Test 3 — Successfully update a product', async({page})=>{
-  104 |         await page.goto('/dashboard');
-  105 |         const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
-  106 |         const item = searchForItem('Gaming Mouse', theList);
-  107 |         const theEditButton = item.getByRole("button",{name:"Edit"});
-  108 |         await expect(theEditButton).toBeVisible();
-  109 |         await theEditButton.click();
-  110 |         const form = page.locator('#edit-product-form');
-  111 |         const theNameField = form.getByLabel('Product Name:');
-  112 |         const thePriceField = form.getByLabel('Price:');
-  113 |         const saveBtn = form.getByRole('button', {name:'Save Changes'});
-  114 |         await theNameField.fill("Wireless Gaming Mouse");
-  115 |         await thePriceField.fill("34.99");
-  116 |         await saveBtn.click();
-  117 |         const theListContainer = page.getByRole('region', {name: /product list/i});
-  118 |         const items = theListContainer.getByRole('listitem');
+  102 |         await theEditButton.click();
+  103 |         const form = page.locator('#edit-product-form');
+  104 |         const theNameField = form.getByLabel('Product Name:');
+  105 |         const thePriceField = form.getByLabel('Price:');
+  106 |         const theCategoryField = form.getByLabel('Category:')
+  107 |         const theStockField = form.getByLabel("Stock:");
+  108 |         await expect(theNameField).toHaveValue(/Gaming Mouse/);
+  109 |         await expect(thePriceField).toHaveValue(/29.99/);
+  110 |         await expect(theCategoryField).toHaveValue(/Accessories/);
+  111 |         await expect(theStockField).toHaveValue(/15/);
+  112 |         await expect(form).toBeVisible();
+  113 |     })
+  114 |     test('Test 3 — Successfully update a product', async({page})=>{
+  115 |         await page.goto('/dashboard');
+  116 |         const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
+  117 |         const item = searchForItem('Gaming Mouse', theList);
+  118 |         const theEditButton = item.getByRole("button",{name:"Edit"});
 ```

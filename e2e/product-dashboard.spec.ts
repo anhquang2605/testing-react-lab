@@ -99,6 +99,17 @@ test.describe('Edit Product', () => {
         const item = searchForItem('Gaming Mouse', theList);
         const theEditButton = item.getByRole("button",{name:"Edit"});
         await expect(theEditButton).toBeVisible();
+        await theEditButton.click();
+        const form = page.locator('#edit-product-form');
+        const theNameField = form.getByLabel('Product Name:');
+        const thePriceField = form.getByLabel('Price:');
+        const theCategoryField = form.getByLabel('Category:')
+        const theStockField = form.getByLabel("Stock:");
+        await expect(theNameField).toHaveValue(/Gaming Mouse/);
+        await expect(thePriceField).toHaveValue(/29.99/);
+        await expect(theCategoryField).toHaveValue(/Accessories/);
+        await expect(theStockField).toHaveValue(/15/);
+        await expect(form).toBeVisible();
     })
     test('Test 3 — Successfully update a product', async({page})=>{
         await page.goto('/dashboard');
