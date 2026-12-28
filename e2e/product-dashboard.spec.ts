@@ -115,9 +115,49 @@ test.describe('Edit Product', () => {
         await thePriceField.fill("34.99");
         await saveBtn.click();
         const theListContainer = page.getByRole('region', {name: /product list/i});
-        await expect(theListContainer).toHaveText(/Wireless Gaming MouseCategory: AccessoriesPrice: $34.99Stock: 15/);
-        await expect(theListContainer).not.toHaveText(/Gaming MouseCategory: AccessoriesPrice: $29.99Stock: 15/)
+        const items = theListContainer.getByRole('listitem');
+        const theItem = items.first();
+        await expect(theItem).toHaveText(/Wireless Gaming MouseCategory: AccessoriesPrice: \$34.99Stock: 15/);
+        await expect(theItem).not.toHaveText(/Gaming MouseCategory: AccessoriesPrice: \$29.99Stock: 15/)
+    });
+    test('Test 4 — Cancelling update a product', async({page})=>{
+        await page.goto('/dashboard');
+        const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
+        const item = searchForItem('Gaming Mouse', theList);
+        const theEditButton = item.getByRole("button",{name:"Edit"});
+        await expect(theEditButton).toBeVisible();
+        await theEditButton.click();
+        const form = page.locator('#edit-product-form');
+        const theNameField = form.getByLabel('Product Name:');
+        const cancelBtn = form.getByRole('button', {name:'Cancel'});
+        await theNameField.fill("Temporary Product");
+        await cancelBtn.click();
+        const theListContainer = page.getByRole('region', {name: /product list/i});
+        const items = theListContainer.getByRole('listitem');
+        const theItem = items.first();
+        await expect(form).not.toBeVisible();
+        await expect(theItem).toHaveText(/Gaming MouseCategory: AccessoriesPrice: \$29.99Stock: 15/)
     })
+    test('Test 5 — Successfully update a product', async({page})=>{
+        await page.goto('/dashboard');
+        const theList = page.getByRole('region', {name:"Product List"}).getByRole('listitem');
+        const item = searchForItem('Gaming Mouse', theList);
+        const theEditButton = item.getByRole("button",{name:"Edit"});
+        await expect(theEditButton).toBeVisible();
+        await theEditButton.click();
+        const form = page.locator('#edit-product-form');
+        const theNameField = form.getByLabel('Product Name:');
+        const saveBtn = form.getByRole('button', {name:'Save Changes'});
+        await theNameField.fill("Wireless Gaming Mouse");
+        await saveBtn.click();
+        const theSearchInput = page.getByLabel('Search Products:');
+        await theSearchInput.fill('Wireless Gaming Mouse');
+        const theListContainer = page.getByRole('region', {name: /product list/i});
+        const items = theListContainer.getByRole('listitem');
+        const theItem = items.first();
+        await expect(items).toHaveCount(1);
+        await expect(theItem).toHaveText(/Wireless Gaming MouseCategory: AccessoriesPrice: \$29.99Stock: 15/);
+    });
 });
 const searchForItem = (name:string, listItem: Locator) => {
    return listItem.filter({hasText: name})

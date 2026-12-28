@@ -200,3 +200,4 @@ test('should display an alert', async ({ page }) => {
 
     await page.getByRole('button', { name: 'Show Alert' }).click();
 });
+28. In regex, rememeber to escape $ with \$ so it wont signal the end in string matching pattern
