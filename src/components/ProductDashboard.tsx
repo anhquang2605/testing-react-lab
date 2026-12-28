@@ -230,6 +230,7 @@ export default function ProductDashboard() {
             </section>
             {editingProductId !== null && (
             <form
+                id = "edit-product-form"
                 onSubmit={(e) => {
                     e.preventDefault();
 

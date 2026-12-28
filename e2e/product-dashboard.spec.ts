@@ -107,7 +107,14 @@ test.describe('Edit Product', () => {
         const theEditButton = item.getByRole("button",{name:"Edit"});
         await expect(theEditButton).toBeVisible();
         await theEditButton.click();
-        const theNameField = '';
+        const form = page.locator('#edit-product-form');
+        const theNameField = form.getByLabel('Product Name:');
+        const thePriceField = form.getByLabel('Price:');
+        const saveBtn = form.getByRole('button', {name:'Save Changes:'});
+        await theNameField.fill("Wireless Gaming Mouse");
+        await thePriceField.fill("34.99");
+        await saveBtn.click();
+        
     })
 });
 const searchForItem = (name:string, listItem: Locator) => {
