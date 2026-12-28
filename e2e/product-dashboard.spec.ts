@@ -115,7 +115,8 @@ test.describe('Edit Product', () => {
         await thePriceField.fill("34.99");
         await saveBtn.click();
         const theListContainer = page.getByRole('region', {name: /product list/i});
-        await expect(theListContainer).toHaveText(/Wireless Gaming Mouse/);
+        await expect(theListContainer).toHaveText(/Wireless Gaming MouseCategory: AccessoriesPrice: $34.99Stock: 15/);
+        await expect(theListContainer).not.toHaveText(/Gaming MouseCategory: AccessoriesPrice: $29.99Stock: 15/)
     })
 });
 const searchForItem = (name:string, listItem: Locator) => {
