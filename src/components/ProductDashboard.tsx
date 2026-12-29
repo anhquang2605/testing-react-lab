@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface Product {
     id: number;
@@ -61,6 +61,9 @@ export default function ProductDashboard() {
         price: '',
         stock: '',
     });
+    const [deletingId, setDeletingId] = useState<number | null>(null);
+    const [isDeleting, setIsDeleting] = useState<boolean>(false);
+    const [isDeleteConfirmed, setIsDeleteConfirmed] = useState<boolean>(false);
 
     const filteredProducts = products.filter((product) => {
         const matchesSearch = product.name
@@ -123,6 +126,27 @@ export default function ProductDashboard() {
             stock: '',
         });
     }
+    const toggleDeleteForm = (id:number) => {//turn on the form
+        setIsDeleting(true);
+        setDeletingId(id);
+    }
+    const handleDeletion = () => {
+        if(deletingId){
+            const list = [...products];
+            const newList = list.filter((value:Product) => {
+                return value.id !== deletingId
+            })
+            setIsDeleteConfirmed(false);
+            setIsDeleting(false);
+            setDeletingId(null);
+            setProducts(newList);
+        }
+    }
+    useEffect(() => {
+        if(isDeleteConfirmed){
+            handleDeletion();
+        }
+    }, [isDeleteConfirmed]);
     return (
         <main>
             <h1>Product Management Dashboard</h1>
@@ -224,6 +248,11 @@ export default function ProductDashboard() {
                             <button onClick={()=>{
                                 handleEditProduct(product)
                             }}>Edit</button>
+                            <button onClick={()=>{
+                                toggleDeleteForm(product.id);
+                            }}>
+                                Delete
+                            </button>
                         </li>
                     ))}
                 </ul>
@@ -322,6 +351,22 @@ export default function ProductDashboard() {
                 </button>
             </form>
         )}
+        {
+            isDeleting && deletingId && 
+            <form noValidate>
+                <button onClick={()=>{
+                    setIsDeleteConfirmed(true);
+                }}>
+                    Confirm Delete
+                </button>
+                <button onClick={()=>{
+                    setIsDeleting(false);
+                    setDeletingId(null);
+                }}>
+                    Cancel Delete
+                </button>
+            </form>
+        }
         </main>
     );
 }
