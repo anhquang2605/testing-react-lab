@@ -131,11 +131,13 @@ export default function ProductDashboard() {
         setDeletingId(id);
     }
     const handleDeletion = () => {
+        console.log(deletingId);
         if(deletingId){
             const list = [...products];
             const newList = list.filter((value:Product) => {
                 return value.id !== deletingId
             })
+            console.log(newList);
             setIsDeleteConfirmed(false);
             setIsDeleting(false);
             setDeletingId(null);
@@ -353,7 +355,7 @@ export default function ProductDashboard() {
         )}
         {
             isDeleting && deletingId && 
-            <form noValidate>
+            <div>
                 <p>
                     {
                         `would you like to delete product id:${deletingId}?`
@@ -370,7 +372,7 @@ export default function ProductDashboard() {
                 }}>
                     Cancel Delete
                 </button>
-            </form>
+            </div>
         }
         </main>
     );
