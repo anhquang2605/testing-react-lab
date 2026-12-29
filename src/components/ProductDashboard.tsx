@@ -354,6 +354,11 @@ export default function ProductDashboard() {
         {
             isDeleting && deletingId && 
             <form noValidate>
+                <p>
+                    {
+                        `would you like to delete product id:${deletingId}?`
+                    }
+                </p>
                 <button onClick={()=>{
                     setIsDeleteConfirmed(true);
                 }}>
