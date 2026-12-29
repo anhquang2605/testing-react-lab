@@ -144,9 +144,10 @@ export default function ProductDashboard() {
         }
     }
     const getProductById = (id: number) => {
-        const daProduct = products.filter((v:Product) => {
-            v.id === id
-        })[0]
+        const daProduct = products.find((v:Product) => {
+           return v.id === id
+        })
+        console.log(daProduct);
         return daProduct;
     }
     
@@ -359,7 +360,7 @@ export default function ProductDashboard() {
             <div>
                 <p>
                     {
-                        `would you like to delete product id:${getProductById(deletingId).name}?`
+                        `would you like to delete product ${getProductById(deletingId)?.name}?`
                     }
                 </p>
                 <button onClick={()=>{
