@@ -131,8 +131,7 @@ export default function ProductDashboard() {
         setDeletingId(id);
     }
     const handleDeletion = () => {
-        console.log(deletingId);
-        if(deletingId){
+        if(deletingId !== null){
             const list = [...products];
             const newList = list.filter((value:Product) => {
                 return value.id !== deletingId
@@ -144,11 +143,13 @@ export default function ProductDashboard() {
             setProducts(newList);
         }
     }
-    useEffect(() => {
-        if(isDeleteConfirmed){
-            handleDeletion();
-        }
-    }, [isDeleteConfirmed]);
+    const getProductById = (id: number) => {
+        const daProduct = products.filter((v:Product) => {
+            v.id === id
+        })[0]
+        return daProduct;
+    }
+    
     return (
         <main>
             <h1>Product Management Dashboard</h1>
@@ -358,11 +359,11 @@ export default function ProductDashboard() {
             <div>
                 <p>
                     {
-                        `would you like to delete product id:${deletingId}?`
+                        `would you like to delete product id:${getProductById(deletingId).name}?`
                     }
                 </p>
                 <button onClick={()=>{
-                    setIsDeleteConfirmed(true);
+                   handleDeletion()
                 }}>
                     Confirm Delete
                 </button>
