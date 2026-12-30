@@ -16,14 +16,14 @@ Error: expect(locator).toHaveText(expected) failed
 
 Locator:  getByRole('region', { name: 'Product List' }).getByRole('listitem').first()
 Expected: "Gaming MouseCategory: AccessoriesPrice: $29.99Stock: 15"
-Received: "Gaming MouseCategory: AccessoriesPrice: $29.99Stock: 15Edit"
+Received: "Gaming MouseCategory: AccessoriesPrice: $29.99Stock: 15EditDelete"
 Timeout:  5000ms
 
 Call log:
   - Expect "toHaveText" getByRole('region', { name: 'Product List' }).getByRole('listitem').first() with timeout 5000ms
   - waiting for getByRole('region', { name: 'Product List' }).getByRole('listitem').first()
     13 × locator resolved to <li>…</li>
-       - unexpected value "Gaming MouseCategory: AccessoriesPrice: $29.99Stock: 15Edit"
+       - unexpected value "Gaming MouseCategory: AccessoriesPrice: $29.99Stock: 15EditDelete"
 
 ```
 
@@ -34,6 +34,7 @@ Call log:
   - paragraph: "Price: $29.99"
   - paragraph: "Stock: 15"
   - button "Edit"
+  - button "Delete"
 ```
 
 # Test source

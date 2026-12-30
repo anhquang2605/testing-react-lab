@@ -357,7 +357,7 @@ export default function ProductDashboard() {
         )}
         {
             isDeleting && deletingId !== null && 
-            <div>
+            <div id="delete-confirmation">
                 <p>
                     {
                         `would you like to delete product ${getProductById(deletingId)?.name}?`

@@ -170,6 +170,42 @@ test.describe('Edit Product', () => {
         await expect(theItem).toHaveText(/Wireless Gaming MouseCategory: AccessoriesPrice: \$29.99Stock: 15/);
     });
 });
+test.describe('Delete products', () => {
+    test('Delete visibility', async({page}) => {
+        await page.goto('/dashboard');
+        const theListItems = page.getByRole('region', {
+            name: 'Product List'
+        }).getByRole('listitem');
+        await expect(theListItems).toHaveCount(4);
+        const count = await theListItems.count();
+        for(let i = 0; i < count; i+=1){
+            let item = theListItems.nth(i);
+            await expect(item).toHaveText(/Delete/);
+        }
+    })
+    test('Confirmation dialog', async({page}) => {
+         await page.goto('/dashboard');
+        const theListItems = page.getByRole('region', {
+            name: 'Product List'
+        }).getByRole('listitem');
+        const gamingMouse = theListItems.first();
+        const deleteButton = gamingMouse.getByRole('button', {
+            name: "Delete"
+        })
+        await deleteButton.click();
+        const deleteForm = page.locator('#delete-confirmation');
+        const deleteConfirmBtn = deleteForm.getByRole('button',{
+            name: "Confirm Delete"
+        })
+        const deleteCancelBtn = deleteForm.getByRole('button',{
+            name: "Cancel Delete"
+        })
+        await expect(deleteForm).toBeVisible();
+        await expect(deleteForm).toHaveText(/Gaming Mouse/);
+        await expect(deleteCancelBtn).toBeVisible();
+        await expect(deleteCancelBtn).toBeVisible();
+    })
+})
 const searchForItem = (name:string, listItem: Locator) => {
    return listItem.filter({hasText: name})
 }
