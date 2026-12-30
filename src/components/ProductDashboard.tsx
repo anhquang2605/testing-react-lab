@@ -133,18 +133,15 @@ export default function ProductDashboard() {
     }
     const handleDeletion = () => {
         if(deletingId !== null){
-            const newList = products.filter((value:Product) => {
-                return value.id !== deletingId
-            })
             const product = getProductById(deletingId);
             if(product !== undefined) {
                 setMessage(`${product.name} Deleted successfully`)
             }
-
+            setProducts(prev => prev.filter(product => product.id !== deletingId));
             setIsDeleteConfirmed(false);
             setIsDeleting(false);
             setDeletingId(null);
-            setProducts(newList);
+           
         }
     }
     const getProductById = (id: number) => {
@@ -236,7 +233,7 @@ export default function ProductDashboard() {
                 >
                     <option value="all">All Categories</option>
                     <option value="Accessories">Accessories</option>
-                    <option value="Electr0onics">Electronics</option>
+                    <option value="Electronics">Electronics</option>
                 </select>
             </div>
 
@@ -380,7 +377,7 @@ export default function ProductDashboard() {
             </div>
         }
         {
-            <div id="message-displayer">
+            <div id="message-displayer" role="status">
                 {message}
             </div>
         }
