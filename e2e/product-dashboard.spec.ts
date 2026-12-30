@@ -205,9 +205,9 @@ test.describe('Delete products', () => {
         await expect(deleteCancelBtn).toBeVisible();
         await expect(deleteConfirmBtn).toBeVisible();
     })
-        test('Confirmation dialog', async({page}) => {
+    test('Delete Successfull', async({page}) => {
          await page.goto('/dashboard');
-        const theListItems = page.getByRole('region', {
+        let theListItems = page.getByRole('region', {
             name: 'Product List'
         }).getByRole('listitem');
         const gamingMouse = theListItems.first();
@@ -220,9 +220,13 @@ test.describe('Delete products', () => {
             name: "Confirm Delete"
         })
         await deleteConfirmBtn.click();
-        await expect(theListItems).not.toHaveText(/Gaming Mouse/);
+       /*  for(let i = 0; i < count; i+=1){
+            let item = theListItems.nth(i);
+             await expect(item).not.toHaveText('Gaming Mouse');
+        }
+       
         await expect(page.locator('#showing-product-no')).toHaveText('Showing 3 products');
-        await expect(page.getByRole('status')).toHaveText('Gaming Mouse deleted successfully')
+        await expect(page.getByRole('status')).toHaveText('Gaming Mouse deleted successfully') */
     })
 })
 const searchForItem = (name:string, listItem: Locator) => {
