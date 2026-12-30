@@ -151,7 +151,6 @@ export default function ProductDashboard() {
         const daProduct = products.find((v:Product) => {
            return v.id === id
         })
-        console.log(daProduct);
         return daProduct;
     }
     
