@@ -133,8 +133,7 @@ export default function ProductDashboard() {
     }
     const handleDeletion = () => {
         if(deletingId !== null){
-            const list = [...products];
-            const newList = list.filter((value:Product) => {
+            const newList = products.filter((value:Product) => {
                 return value.id !== deletingId
             })
             const product = getProductById(deletingId);
