@@ -135,7 +135,7 @@ export default function ProductDashboard() {
         if(deletingId !== null){
             const product = getProductById(deletingId);
             if(product !== undefined) {
-                setMessage(`${product.name} Deleted successfully`)
+                setMessage(`${product.name} deleted successfully`)
             }
             setProducts(prev => prev.filter(product => product.id !== deletingId));
             setIsDeleteConfirmed(false);
@@ -238,7 +238,7 @@ export default function ProductDashboard() {
             </div>
 
             <p id="total-product-no">Total Products: {products.length}</p>
-            <p>Showing {filteredProducts.length} products</p>
+            <p id="showing-product-no">Showing {filteredProducts.length} products</p>
             <section aria-label="Product List">
                 <h2>Products</h2>
 
