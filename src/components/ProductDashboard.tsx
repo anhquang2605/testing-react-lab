@@ -64,6 +64,7 @@ export default function ProductDashboard() {
     const [deletingId, setDeletingId] = useState<number | null>(null);
     const [isDeleting, setIsDeleting] = useState<boolean>(false);
     const [isDeleteConfirmed, setIsDeleteConfirmed] = useState<boolean>(false);
+    const [message, setMessage] = useState<string>('');
 
     const filteredProducts = products.filter((product) => {
         const matchesSearch = product.name
@@ -136,7 +137,11 @@ export default function ProductDashboard() {
             const newList = list.filter((value:Product) => {
                 return value.id !== deletingId
             })
-            console.log(newList);
+            const product = getProductById(deletingId);
+            if(product !== undefined) {
+                setMessage(`${product.name} Deleted successfully`)
+            }
+
             setIsDeleteConfirmed(false);
             setIsDeleting(false);
             setDeletingId(null);
@@ -356,7 +361,7 @@ export default function ProductDashboard() {
             </form>
         )}
         {
-            isDeleting && deletingId && 
+            isDeleting && deletingId !== null && 
             <div>
                 <p>
                     {
@@ -374,6 +379,11 @@ export default function ProductDashboard() {
                 }}>
                     Cancel Delete
                 </button>
+            </div>
+        }
+        {
+            <div id="message-displayer">
+                {message}
             </div>
         }
         </main>
